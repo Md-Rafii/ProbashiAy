@@ -23,38 +23,34 @@
             padding: 20px;
         }
 
-        /* বাটনের ওপরে মাঝখানে এক লাইনের RGB ক্রেডিট ব্যানার */
+        /* বাটনের ওপরে মাঝখানে বড় ফন্টে ফুল লাইন RGB ব্যানার */
         .top-credit-banner {
-            background: linear-gradient(135deg, #ffffff 0%, #eef3ff 100%);
-            border: 1px solid #cddaf5;
+            background: #ffffff;
+            border: 1px solid #d6e0f5;
             padding: 10px 28px;
-            border-radius: 999px;
-            box-shadow: 0 4px 12px rgba(0, 43, 128, 0.08);
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
             margin-bottom: 14px;
-            font-size: 16px;
-            color: #1f2937;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            white-space: nowrap;
+            text-align: center;
             max-width: 100%;
+            overflow-x: auto;
         }
 
-        .rgb-name {
+        .rgb-full-line {
+            font-size: 28px; /* ওয়ারিশ সনদপত্র যাচাই (22px) এর চেয়ে বড় */
             font-weight: bold;
-            font-size: 18px;
             letter-spacing: 0.6px;
             white-space: nowrap;
+            display: inline-block;
             background: linear-gradient(90deg, #ff004c, #ff7b00, #ffd000, #00c853, #0091ea, #aa00ff, #ff004c);
             background-size: 300% 100%;
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            animation: rgbSlide 3.5s linear infinite;
+            animation: rgbFlow 3.5s linear infinite;
         }
 
-        @keyframes rgbSlide {
+        @keyframes rgbFlow {
             0% {
                 background-position: 0% 50%;
             }
@@ -219,7 +215,7 @@
         .info-table td {
             padding: 4px 0;
             font-size: 15.5px;
-            vertical-align: bottom;
+            vertical-align: top;
         }
 
         .info-label {
@@ -247,22 +243,18 @@
             min-width: auto;
         }
 
-        /* ঠিকানা ফিল্ডের স্টাইলিং */
-        .address-line {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px 8px;
-            align-items: baseline;
-            line-height: 1.45;
+        /* ঠিকানা ফিল্ডের স্টাইলিং (ছবির লেআউট অনুযায়ী) */
+        .address-block {
+            line-height: 1.5;
         }
 
         .addr-fixed {
-            font-weight: bold;
+            font-weight: normal;
             white-space: nowrap;
         }
 
         .addr-val {
-            min-width: 72px;
+            min-width: 66px;
             padding: 0 4px;
             display: inline-block;
             border-bottom: 1px dotted #555;
@@ -375,9 +367,9 @@
 </head>
 <body>
 
-    <!-- বাটনের ওপরে মাঝখানে এক লাইনের ক্রেডিট কার্ড (শুধুমাত্র স্ক্রিনে দেখাবে, PDF/প্রিন্টে আসবে না) -->
+    <!-- বাটনের ওপরে মাঝখানে বড় ফন্টে ফুল লাইন RGB ব্যানার (শুধুমাত্র স্ক্রিনে দেখাবে, PDF/প্রিন্টে আসবে না) -->
     <div class="top-credit-banner">
-        <span>Developed By <span class="rgb-name">Rafi</span></span>
+        <span class="rgb-full-line">Developed By Rafi</span>
     </div>
 
     <!-- প্রিন্ট ও কন্ট্রোল বাটন -->
@@ -447,13 +439,13 @@
                 <td class="info-label">স্থায়ী ঠিকানা</td>
                 <td class="info-colon">:</td>
                 <td colspan="7">
-                    <div class="address-line">
-                        <span class="addr-fixed">গ্রাম/মহল্লা:</span><span class="addr-val auto-underline" contenteditable="true"></span>
-                        <span class="addr-fixed">রোড/ব্লক/সেক্টর:</span><span class="addr-val auto-underline" contenteditable="true"></span>
-                        <span class="addr-fixed">পোস্ট অফিস:</span><span class="addr-val auto-underline" contenteditable="true"></span>
-                        <span class="addr-fixed">ওয়ার্ড নং:</span><span class="addr-val auto-underline" contenteditable="true"></span>
-                        <span class="addr-fixed">উপজেলা:</span><span class="addr-val auto-underline" contenteditable="true"></span>
-                        <span class="addr-fixed">জেলা:</span><span class="addr-val auto-underline" contenteditable="true"></span>
+                    <div class="address-block">
+                        <span class="addr-fixed">গ্রাম/মহল্লা:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
+                        <span class="addr-fixed">রোড/ব্লক/সেক্টর:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
+                        <span class="addr-fixed">পোস্ট অফিস:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
+                        <span class="addr-fixed">ওয়ার্ড নং:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
+                        <span class="addr-fixed">উপজেলা:</span><span class="addr-val auto-underline" contenteditable="true"></span>,<br>
+                        <span class="addr-fixed">জেলা:</span><span class="addr-val auto-underline" contenteditable="true"></span>।
                     </div>
                 </td>
             </tr>
@@ -461,13 +453,13 @@
                 <td class="info-label">বর্তমান ঠিকানা</td>
                 <td class="info-colon">:</td>
                 <td colspan="7">
-                    <div class="address-line">
-                        <span class="addr-fixed">গ্রাম/মহল্লা:</span><span class="addr-val auto-underline" contenteditable="true"></span>
-                        <span class="addr-fixed">রোড/ব্লক/সেক্টর:</span><span class="addr-val auto-underline" contenteditable="true"></span>
-                        <span class="addr-fixed">পোস্ট অফিস:</span><span class="addr-val auto-underline" contenteditable="true"></span>
-                        <span class="addr-fixed">ওয়ার্ড নং:</span><span class="addr-val auto-underline" contenteditable="true"></span>
-                        <span class="addr-fixed">উপজেলা:</span><span class="addr-val auto-underline" contenteditable="true"></span>
-                        <span class="addr-fixed">জেলা:</span><span class="addr-val auto-underline" contenteditable="true"></span>
+                    <div class="address-block">
+                        <span class="addr-fixed">গ্রাম/মহল্লা:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
+                        <span class="addr-fixed">রোড/ব্লক/সেক্টর:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
+                        <span class="addr-fixed">পোস্ট অফিস:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
+                        <span class="addr-fixed">ওয়ার্ড নং:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
+                        <span class="addr-fixed">উপজেলা:</span><span class="addr-val auto-underline" contenteditable="true"></span>,<br>
+                        <span class="addr-fixed">জেলা:</span><span class="addr-val auto-underline" contenteditable="true"></span>।
                     </div>
                 </td>
             </tr>
