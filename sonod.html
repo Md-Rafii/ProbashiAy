@@ -215,7 +215,7 @@
         .info-table td {
             padding: 3.5px 0;
             font-size: 13px;
-            vertical-align: top;
+            vertical-align: bottom;
         }
 
         .info-label {
@@ -228,6 +228,20 @@
             width: 10px;
             padding-right: 6px;
             text-align: left;
+        }
+
+        /* আইডি ও মৃত্যু নিবন্ধন নং লাইন */
+        .id-death-wrap {
+            display: flex;
+            align-items: baseline;
+            gap: 95px;
+            flex-wrap: wrap;
+        }
+
+        .id-death-item {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 4px;
         }
 
         /* পিতা, মাতা, স্বামী এক লাইনে ও কাছাকাছি কোলন */
@@ -259,7 +273,7 @@
             min-width: auto;
         }
 
-        /* ঠিকানা ফিল্ডের স্টাইলিং: জেলা উপজেলার লাইনে ও ওয়ার্ড নং এক লাইনে */
+        /* ঠিকানা ফিল্ডের স্টাইলিং: ওয়ার্ড নং উপরের লাইনে, জেলা নিচের লাইনে */
         .address-block {
             line-height: 1.55;
             font-size: 13px;
@@ -271,7 +285,7 @@
         }
 
         .addr-val {
-            min-width: 52px;
+            min-width: 44px;
             padding: 0 3px;
             display: inline-block;
             border-bottom: 1px dotted #555;
@@ -431,10 +445,10 @@
             <tr>
                 <td class="info-label">নাম</td>
                 <td class="info-colon">:</td>
-                <td colspan="3"><span class="underline-field auto-underline" style="min-width: 180px;" contenteditable="true"></span></td>
+                <td><span class="underline-field auto-underline" style="min-width: 180px;" contenteditable="true"></span></td>
             </tr>
             <tr>
-                <td colspan="4">
+                <td colspan="3">
                     <div class="pm-row-wrap">
                         <span class="pm-item">
                             <span class="info-label">পিতা</span><span>:</span>
@@ -452,21 +466,28 @@
                 </td>
             </tr>
             <tr>
-                <td class="info-label">আইডি</td>
-                <td class="info-colon">:</td>
-                <td><span contenteditable="true"></span></td>
-                <td class="info-label">মৃত্যু নিবন্ধন নং</td>
-                <td>: <span contenteditable="true"></span></td>
+                <td colspan="3">
+                    <div class="id-death-wrap">
+                        <span class="id-death-item">
+                            <span class="info-label">আইডি</span><span>:</span>
+                            <span class="underline-field auto-underline" style="min-width: 90px;" contenteditable="true"></span>
+                        </span>
+                        <span class="id-death-item">
+                            <span class="info-label">মৃত্যু নিবন্ধন নং</span><span>:</span>
+                            <span class="underline-field auto-underline" style="min-width: 110px;" contenteditable="true"></span>
+                        </span>
+                    </div>
+                </td>
             </tr>
             <tr>
                 <td class="info-label">স্থায়ী ঠিকানা</td>
                 <td class="info-colon">:</td>
-                <td colspan="3">
+                <td>
                     <div class="address-block">
                         <span class="addr-fixed">গ্রাম/মহল্লা:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
                         <span class="addr-fixed">রোড/ব্লক/সেক্টর:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
-                        <span class="addr-fixed">পোস্ট অফিস:</span><span class="addr-val auto-underline" contenteditable="true"></span>,<br>
-                        <span class="addr-fixed">ওয়ার্ড নং:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
+                        <span class="addr-fixed">পোস্ট অফিস:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
+                        <span class="addr-fixed">ওয়ার্ড নং:</span><span class="addr-val auto-underline" contenteditable="true"></span>,<br>
                         <span class="addr-fixed">উপজেলা:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
                         <span class="addr-fixed">জেলা:</span><span class="addr-val auto-underline" contenteditable="true"></span>।
                     </div>
@@ -475,12 +496,12 @@
             <tr>
                 <td class="info-label">বর্তমান ঠিকানা</td>
                 <td class="info-colon">:</td>
-                <td colspan="3">
+                <td>
                     <div class="address-block">
                         <span class="addr-fixed">গ্রাম/মহল্লা:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
                         <span class="addr-fixed">রোড/ব্লক/সেক্টর:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
-                        <span class="addr-fixed">পোস্ট অফিস:</span><span class="addr-val auto-underline" contenteditable="true"></span>,<br>
-                        <span class="addr-fixed">ওয়ার্ড নং:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
+                        <span class="addr-fixed">পোস্ট অফিস:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
+                        <span class="addr-fixed">ওয়ার্ড নং:</span><span class="addr-val auto-underline" contenteditable="true"></span>,<br>
                         <span class="addr-fixed">উপজেলা:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
                         <span class="addr-fixed">জেলা:</span><span class="addr-val auto-underline" contenteditable="true"></span>।
                     </div>
