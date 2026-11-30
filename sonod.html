@@ -23,26 +23,28 @@
             padding: 20px;
         }
 
-        /* বাটনের ওপরে মাঝখানে সুন্দর ক্রেডিট কার্ড */
+        /* বাটনের ওপরে মাঝখানে ফুল এক লাইনের ক্রেডিট কার্ড */
         .top-credit-banner {
             background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%);
             border: 1px solid #d6e0f5;
-            padding: 8px 22px;
+            padding: 9px 26px;
             border-radius: 999px;
             box-shadow: 0 3px 10px rgba(0, 43, 128, 0.08);
             margin-bottom: 14px;
-            font-size: 14px;
+            font-size: 15px;
             color: #2c3e50;
             text-align: center;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
+            white-space: nowrap;
         }
 
         /* Rafi নামে লাইভ RGB কালার এক পাশ থেকে অন্য পাশে প্রবাহিত হবে */
         .rgb-name {
             font-weight: bold;
-            font-size: 15px;
+            font-size: 16px;
             letter-spacing: 0.5px;
             background: linear-gradient(90deg, #ff004c, #ff8a00, #ffd500, #00d084, #0088ff, #9b51e0, #ff004c);
             background-size: 300% 100%;
@@ -50,6 +52,7 @@
             background-clip: text;
             color: transparent;
             animation: rgbFlow 4s linear infinite;
+            white-space: nowrap;
         }
 
         @keyframes rgbFlow {
@@ -79,8 +82,8 @@
             background-color: #6200ea;
             color: white;
             border: none;
-            padding: 8px 14px;
-            font-size: 14px;
+            padding: 9px 16px;
+            font-size: 15px;
             font-family: inherit;
             border-radius: 5px;
             cursor: pointer;
@@ -127,19 +130,19 @@
         /* হেডার সেকশন */
         .header {
             text-align: center;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
         }
 
         .header h1 {
-            font-size: 22px;
+            font-size: 25px;
             font-weight: bold;
             color: #002b80;
-            margin-bottom: 2px;
+            margin-bottom: 3px;
         }
 
         .header p {
-            font-size: 13px;
-            line-height: 1.3;
+            font-size: 15px;
+            line-height: 1.35;
         }
 
         /* শিরোনাম ও আন্ডারলাইন */
@@ -149,7 +152,7 @@
         }
 
         .title-text {
-            font-size: 18px;
+            font-size: 21px;
             font-weight: bold;
             display: inline-block;
             border-bottom: 3px solid #000;
@@ -169,39 +172,39 @@
             border: 1px solid #ccc;
             text-align: center;
             vertical-align: middle;
-            font-size: 13px;
+            font-size: 15px;
             padding: 2px 0;
         }
 
         .sanad-label-cell {
-            padding: 0 8px !important;
+            padding: 0 9px !important;
             font-weight: bold;
             white-space: nowrap;
             background-color: #fafafa;
         }
 
         .sanad-digit-cell {
-            width: 22px;
-            height: 24px;
+            width: 23px;
+            height: 26px;
             font-weight: bold;
-            font-size: 14px;
+            font-size: 16px;
         }
 
         .sanad-date-cell {
-            padding: 0 10px !important;
+            padding: 0 11px !important;
             font-weight: bold;
             white-space: nowrap;
             background-color: #fafafa;
         }
 
         .statement-intro {
-            font-size: 13.5px;
+            font-size: 15.5px;
             margin-bottom: 10px;
             padding-left: 55px;
         }
 
         .statement-mid {
-            font-size: 13.5px;
+            font-size: 15.5px;
             margin-top: 8px;
             margin-bottom: 8px;
             padding-left: 55px;
@@ -209,14 +212,14 @@
 
         /* ব্যাক্তিগত তথ্য টেবিল */
         .info-table {
-            width: 90%;
+            width: 92%;
             margin: 0 auto 8px auto;
             border-collapse: collapse;
         }
 
         .info-table td {
             padding: 4px 0;
-            font-size: 13px;
+            font-size: 15px;
             vertical-align: bottom;
         }
 
@@ -234,7 +237,7 @@
         /* খালি থাকলে আন্ডারলাইন দেখানো, লিখলে আন্ডারলাইন কেটে দেওয়া */
         .underline-field {
             display: inline-block;
-            min-width: 110px;
+            min-width: 120px;
             padding: 0 4px;
             border-bottom: 1px dotted #555;
             line-height: 1.25;
@@ -245,12 +248,13 @@
             min-width: auto;
         }
 
-        /* ঠিকানা ফিল্ডের স্টাইলিং */
+        /* ঠিকানা ফিল্ডের স্টাইলিং (পেজের বিন্যাস অনুযায়ী) */
         .address-line {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px 10px;
+            gap: 5px 8px;
             align-items: baseline;
+            line-height: 1.45;
         }
 
         .addr-fixed {
@@ -259,7 +263,7 @@
         }
 
         .addr-val {
-            min-width: 70px;
+            min-width: 68px;
             padding: 0 4px;
             display: inline-block;
             border-bottom: 1px dotted #555;
@@ -281,10 +285,10 @@
 
         .warish-table th, .warish-table td {
             border: 1px solid #ccc;
-            padding: 3px 5px;
+            padding: 4px 6px;
             text-align: center;
-            font-size: 12px;
-            height: 24px;
+            font-size: 14px;
+            height: 26px;
         }
 
         .warish-table th {
@@ -294,7 +298,7 @@
 
         .total-count {
             text-align: right;
-            font-size: 12px;
+            font-size: 14.5px;
             font-weight: bold;
             margin-top: -5px;
             margin-bottom: 10px;
@@ -302,7 +306,7 @@
         }
 
         .declaration {
-            font-size: 13px;
+            font-size: 15px;
             font-weight: bold;
             margin-bottom: 12px;
             padding-left: 20px;
@@ -312,7 +316,7 @@
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            font-size: 13px;
+            font-size: 15px;
             padding: 0 10px;
             margin-top: 12px;
         }
@@ -372,7 +376,7 @@
 </head>
 <body>
 
-    <!-- বাটনের ওপরে মাঝখানে ক্রেডিট কার্ড (শুধুমাত্র স্ক্রিনে দেখাবে, PDF/প্রিন্টে আসবে না) -->
+    <!-- বাটনের ওপরে মাঝখানে ফুল এক লাইনের ক্রেডিট কার্ড (শুধুমাত্র স্ক্রিনে দেখাবে, PDF/প্রিন্টে আসবে না) -->
     <div class="top-credit-banner">
         <span>Developed By <span class="rgb-name">Rafi</span></span>
     </div>
@@ -445,12 +449,12 @@
                 <td class="info-colon">:</td>
                 <td colspan="7">
                     <div class="address-line">
-                        <span class="addr-fixed">গ্রাম/মহল্লা:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
-                        <span class="addr-fixed">রোড/ব্লক/সেক্টর:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
-                        <span class="addr-fixed">পোস্ট অফিস:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
-                        <span class="addr-fixed">ওয়ার্ড নং:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
-                        <span class="addr-fixed">উপজেলা:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
-                        <span class="addr-fixed">জেলা:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
+                        <span class="addr-fixed">গ্রাম/মহল্লা:</span><span class="addr-val auto-underline" contenteditable="true"></span>
+                        <span class="addr-fixed">রোড/ব্লক/সেক্টর:</span><span class="addr-val auto-underline" contenteditable="true"></span>
+                        <span class="addr-fixed">পোস্ট অফিস:</span><span class="addr-val auto-underline" contenteditable="true"></span>
+                        <span class="addr-fixed">ওয়ার্ড নং:</span><span class="addr-val auto-underline" contenteditable="true"></span>
+                        <span class="addr-fixed">উপজেলা:</span><span class="addr-val auto-underline" contenteditable="true"></span>
+                        <span class="addr-fixed">জেলা:</span><span class="addr-val auto-underline" contenteditable="true"></span>
                     </div>
                 </td>
             </tr>
@@ -459,12 +463,12 @@
                 <td class="info-colon">:</td>
                 <td colspan="7">
                     <div class="address-line">
-                        <span class="addr-fixed">গ্রাম/মহল্লা:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
-                        <span class="addr-fixed">রোড/ব্লক/সেক্টর:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
-                        <span class="addr-fixed">পোস্ট অফিস:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
-                        <span class="addr-fixed">ওয়ার্ড নং:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
-                        <span class="addr-fixed">উপজেলা:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
-                        <span class="addr-fixed">জেলা:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
+                        <span class="addr-fixed">গ্রাম/মহল্লা:</span><span class="addr-val auto-underline" contenteditable="true"></span>
+                        <span class="addr-fixed">রোড/ব্লক/সেক্টর:</span><span class="addr-val auto-underline" contenteditable="true"></span>
+                        <span class="addr-fixed">পোস্ট অফিস:</span><span class="addr-val auto-underline" contenteditable="true"></span>
+                        <span class="addr-fixed">ওয়ার্ড নং:</span><span class="addr-val auto-underline" contenteditable="true"></span>
+                        <span class="addr-fixed">উপজেলা:</span><span class="addr-val auto-underline" contenteditable="true"></span>
+                        <span class="addr-fixed">জেলা:</span><span class="addr-val auto-underline" contenteditable="true"></span>
                     </div>
                 </td>
             </tr>
