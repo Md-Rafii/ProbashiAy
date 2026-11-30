@@ -31,30 +31,34 @@
             border-radius: 999px;
             box-shadow: 0 3px 10px rgba(0, 43, 128, 0.08);
             margin-bottom: 14px;
-            font-size: 13px;
+            font-size: 14px;
             color: #2c3e50;
             text-align: center;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
-        .top-credit-banner strong {
-            color: #002b80;
+        /* Rafi নামে লাইভ RGB কালার এক পাশ থেকে অন্য পাশে প্রবাহিত হবে */
+        .rgb-name {
             font-weight: bold;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            background: linear-gradient(90deg, #ff004c, #ff8a00, #ffd500, #00d084, #0088ff, #9b51e0, #ff004c);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rgbFlow 4s linear infinite;
         }
 
-        .top-credit-banner a {
-            color: #6200ea;
-            text-decoration: none;
-            font-weight: bold;
-            border-bottom: 1px dashed #6200ea;
-            padding-bottom: 1px;
-        }
-
-        .top-credit-banner a:hover {
-            color: #4b00c2;
-            border-bottom-style: solid;
+        @keyframes rgbFlow {
+            0% {
+                background-position: 0% 50%;
+            }
+            100% {
+                background-position: 300% 50%;
+            }
         }
 
         /* কন্ট্রোল প্যানেল (প্রিন্টে/PDF-এ আসবে না) */
@@ -211,35 +215,60 @@
         }
 
         .info-table td {
-            padding: 3px 0;
+            padding: 4px 0;
             font-size: 13px;
-            vertical-align: top;
+            vertical-align: bottom;
         }
 
         .info-label {
             font-weight: bold;
             white-space: nowrap;
+            padding-right: 4px;
         }
 
         .info-colon {
-            width: 15px;
+            width: 12px;
+            padding-right: 6px;
+        }
+
+        /* খালি থাকলে আন্ডারলাইন দেখানো, লিখলে আন্ডারলাইন কেটে দেওয়া */
+        .underline-field {
+            display: inline-block;
+            min-width: 110px;
+            padding: 0 4px;
+            border-bottom: 1px dotted #555;
+            line-height: 1.25;
+        }
+
+        .underline-field.filled {
+            border-bottom: none;
+            min-width: auto;
         }
 
         /* ঠিকানা ফিল্ডের স্টাইলিং */
         .address-line {
             display: flex;
             flex-wrap: wrap;
-            gap: 4px 10px;
-            align-items: center;
+            gap: 6px 10px;
+            align-items: baseline;
         }
 
         .addr-fixed {
             font-weight: bold;
+            white-space: nowrap;
         }
 
         .addr-val {
-            min-width: 45px;
+            min-width: 70px;
+            padding: 0 4px;
             display: inline-block;
+            border-bottom: 1px dotted #555;
+            line-height: 1.25;
+        }
+
+        .addr-val.filled {
+            border-bottom: none;
+            min-width: auto;
         }
 
         /* ওয়ারিশ তালিকা টেবিল */
@@ -345,9 +374,7 @@
 
     <!-- বাটনের ওপরে মাঝখানে ক্রেডিট কার্ড (শুধুমাত্র স্ক্রিনে দেখাবে, PDF/প্রিন্টে আসবে না) -->
     <div class="top-credit-banner">
-        <span>Developed by <strong>Rafi</strong></span>
-        <span>•</span>
-        <a href="https://rafit.cyou" target="_blank">rafit.cyou</a>
+        <span>Developed By <span class="rgb-name">Rafi</span></span>
     </div>
 
     <!-- প্রিন্ট ও কন্ট্রোল বাটন -->
@@ -392,38 +419,38 @@
             <tr>
                 <td class="info-label">নাম</td>
                 <td class="info-colon">:</td>
-                <td contenteditable="true"></td>
+                <td colspan="7"><span class="underline-field auto-underline" contenteditable="true"></span></td>
             </tr>
             <tr>
                 <td class="info-label">পিতা</td>
                 <td class="info-colon">:</td>
-                <td contenteditable="true"></td>
+                <td><span class="underline-field auto-underline" contenteditable="true"></span></td>
                 <td class="info-label">মাতা</td>
                 <td class="info-colon">:</td>
-                <td contenteditable="true"></td>
+                <td><span class="underline-field auto-underline" contenteditable="true"></span></td>
                 <td class="info-label">স্বামী</td>
                 <td class="info-colon">:</td>
-                <td contenteditable="true"></td>
+                <td><span class="underline-field auto-underline" contenteditable="true"></span></td>
             </tr>
             <tr>
                 <td class="info-label">আইডি</td>
                 <td class="info-colon">:</td>
-                <td contenteditable="true"></td>
+                <td><span contenteditable="true"></span></td>
                 <td class="info-label">মৃত্যু নিবন্ধন নং</td>
                 <td class="info-colon">:</td>
-                <td contenteditable="true"></td>
+                <td colspan="4"><span contenteditable="true"></span></td>
             </tr>
             <tr>
                 <td class="info-label">স্থায়ী ঠিকানা</td>
                 <td class="info-colon">:</td>
                 <td colspan="7">
                     <div class="address-line">
-                        <span class="addr-fixed">গ্রাম/মহল্লা:</span> <span class="addr-val" contenteditable="true"></span>
-                        <span class="addr-fixed">রোড/ব্লক/সেক্টর:</span> <span class="addr-val" contenteditable="true"></span>
-                        <span class="addr-fixed">পোস্ট অফিস:</span> <span class="addr-val" contenteditable="true"></span>
-                        <span class="addr-fixed">ওয়ার্ড নং:</span> <span class="addr-val" contenteditable="true"></span>
-                        <span class="addr-fixed">উপজেলা:</span> <span class="addr-val" contenteditable="true"></span>
-                        <span class="addr-fixed">জেলা:</span> <span class="addr-val" contenteditable="true"></span>
+                        <span class="addr-fixed">গ্রাম/মহল্লা:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
+                        <span class="addr-fixed">রোড/ব্লক/সেক্টর:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
+                        <span class="addr-fixed">পোস্ট অফিস:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
+                        <span class="addr-fixed">ওয়ার্ড নং:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
+                        <span class="addr-fixed">উপজেলা:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
+                        <span class="addr-fixed">জেলা:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
                     </div>
                 </td>
             </tr>
@@ -432,12 +459,12 @@
                 <td class="info-colon">:</td>
                 <td colspan="7">
                     <div class="address-line">
-                        <span class="addr-fixed">গ্রাম/মহল্লা:</span> <span class="addr-val" contenteditable="true"></span>
-                        <span class="addr-fixed">রোড/ব্লক/সেক্টর:</span> <span class="addr-val" contenteditable="true"></span>
-                        <span class="addr-fixed">পোস্ট অফিস:</span> <span class="addr-val" contenteditable="true"></span>
-                        <span class="addr-fixed">ওয়ার্ড নং:</span> <span class="addr-val" contenteditable="true"></span>
-                        <span class="addr-fixed">উপজেলা:</span> <span class="addr-val" contenteditable="true"></span>
-                        <span class="addr-fixed">জেলা:</span> <span class="addr-val" contenteditable="true"></span>
+                        <span class="addr-fixed">গ্রাম/মহল্লা:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
+                        <span class="addr-fixed">রোড/ব্লক/সেক্টর:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
+                        <span class="addr-fixed">পোস্ট অফিস:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
+                        <span class="addr-fixed">ওয়ার্ড নং:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
+                        <span class="addr-fixed">উপজেলা:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
+                        <span class="addr-fixed">জেলা:</span> <span class="addr-val auto-underline" contenteditable="true"></span>
                     </div>
                 </td>
             </tr>
@@ -496,6 +523,17 @@
             return numStr.toString().split('').map(ch => {
                 return (ch >= '0' && ch <= '9') ? banglaDigits[parseInt(ch)] : ch;
             }).join('');
+        }
+
+        // খালি থাকলে আন্ডারলাইন রাখা, লিখলে আন্ডারলাইন কেটে দেওয়া
+        function syncUnderlineFields() {
+            document.querySelectorAll('.auto-underline').forEach(el => {
+                if (el.innerText.trim() !== '') {
+                    el.classList.add('filled');
+                } else {
+                    el.classList.remove('filled');
+                }
+            });
         }
 
         // বর্তমান লাইভ তারিখ (DD-MM-YYYY বাংলায়)
@@ -640,6 +678,11 @@
             renderSanadBox(initialDigits);
             document.getElementById('sanadDate').innerText = getBanglaLiveDate();
             renderWarishTable();
+
+            document.querySelectorAll('.auto-underline').forEach(el => {
+                el.addEventListener('input', syncUnderlineFields);
+            });
+            syncUnderlineFields();
         };
     </script>
 </body>
