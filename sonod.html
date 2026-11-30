@@ -121,13 +121,13 @@
         /* সনদ নম্বর ও তারিখের সিঙ্গল হালকা বক্স স্ট্রাকচার */
         .sanad-bar {
             width: 100%;
-            border: 1px solid #ccc; /* হালকা বক্স কালার */
+            border: 1px solid #ccc;
             border-collapse: collapse;
             margin-bottom: 12px;
         }
 
         .sanad-bar td {
-            border: 1px solid #ccc; /* হালকা বর্ডার কালার */
+            border: 1px solid #ccc;
             text-align: center;
             vertical-align: middle;
             font-size: 13px;
@@ -155,16 +155,24 @@
             background-color: #fafafa;
         }
 
-        /* বডি ডেসক্রিপশন */
-        .statement {
+        /* প্রারম্ভিক উক্তি - সামান্য ভেতরে আনা হয়েছে */
+        .statement-intro {
             font-size: 13.5px;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
+            padding-left: 55px; /* ছবির মত ভেতরে আনা হয়েছে */
         }
 
-        /* এডিট গ্রিড ও টেবিল */
-        .info-table {
-            width: 100%;
+        .statement-mid {
+            font-size: 13.5px;
+            margin-top: 10px;
             margin-bottom: 8px;
+            padding-left: 55px; /* ছবির মত ভেতরে আনা হয়েছে */
+        }
+
+        /* ব্যাক্তিগত তথ্য টেবিল - সামান্য ভেতরে আনা হয়েছে */
+        .info-table {
+            width: 90%;
+            margin: 0 auto 8px auto; /* সেন্টারে ও কিছুটা ভেতরে আনা হয়েছে */
             border-collapse: collapse;
         }
 
@@ -175,7 +183,7 @@
         }
 
         .info-label {
-            width: 90px;
+            width: 80px;
             font-weight: bold;
         }
 
@@ -192,7 +200,7 @@
         }
 
         .warish-table th, .warish-table td {
-            border: 1px solid #ccc; /* হালকা বর্ডার কালার */
+            border: 1px solid #ccc;
             padding: 3px 5px;
             text-align: center;
             font-size: 12px;
@@ -213,28 +221,28 @@
             padding-right: 10px;
         }
 
-        /* পেজ নিচের অংশ (স্পেস কমানো হয়েছে) */
+        /* পেজ নিচের অংশ */
         .declaration {
             font-size: 13px;
             font-weight: bold;
-            margin-bottom: 12px; /* স্পেস কমাই দেওয়া হইছে */
+            margin-bottom: 15px;
+            padding-left: 20px;
         }
 
-        /* সিগনেচার সেকশন (কাছাকাছি আনা হয়েছে) */
+        /* সিগনেচার সেকশন */
         .signature-section {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
             font-size: 13px;
             padding: 0 10px;
-            margin-top: 10px; /* উপরের লাইনের কাছাকাছি আনার জন্য মার্জিন কমানো হয়েছে */
+            margin-top: 15px;
         }
 
         .sig-box {
             text-align: center;
         }
 
-        /* টাইটেলসমূহ বোল্ড এবং নামসমূহ সাধারণ রাখা */
         .sig-label {
             font-weight: bold;
         }
@@ -313,12 +321,12 @@
             </tr>
         </table>
 
-        <!-- প্রারম্ভিক উক্তি -->
-        <div class="statement" contenteditable="true">
+        <!-- প্রারম্ভিক উক্তি (ভেতরে আনা হয়েছে) -->
+        <div class="statement-intro" contenteditable="true">
             এই মর্মে প্রত্যয়ন পত্র প্রদান করা যাইতেছে যে,
         </div>
 
-        <!-- ব্যাক্তিগত তথ্যাবলী -->
+        <!-- ব্যাক্তিগত তথ্যাবলী (ভেতরে আনা হয়েছে) -->
         <table class="info-table">
             <tr>
                 <td class="info-label">নাম</td>
@@ -356,11 +364,11 @@
             </tr>
         </table>
 
-        <div class="statement" style="margin-top: 6px;" contenteditable="true">
+        <div class="statement-mid" contenteditable="true">
             অত্র ইউনিয়নের স্থায়ী অধিবাসী ছিলেন। মৃত্যুকালীন তিনি নিম্নলিখিত ওয়ারিশগণকে রাখিয়া মৃত্যু বরণ করেন।
         </div>
 
-        <!-- ওয়ারিশ তালিকা (ডায়নামিক কম/বেশি করার টেবিল) -->
+        <!-- ওয়ারিশ তালিকা (ডায়নামিক টেবিল) -->
         <table class="warish-table">
             <thead>
                 <tr>
@@ -388,7 +396,7 @@
             আমি মৃত্যের বিদেহী আত্মার মাগফেরাত এবং ওয়ারিশগণের মঙ্গল কামনা করি।
         </div>
 
-        <!-- সিগনেচার সেকশন (কাছাকাছি ও টাইটেল বোল্ড + নাম নরমাল) -->
+        <!-- সিগনেচার সেকশন -->
         <div class="signature-section">
             <div class="sig-box">
                 <span class="sig-label" contenteditable="true">তদন্তকারী:</span> <span class="sig-name" contenteditable="true">আলী হোসেন</span>
@@ -455,46 +463,53 @@
         function renderWarishTable() {
             const tbody = document.getElementById('warishTbody');
             tbody.innerHTML = '';
-            
-            let total = warishList.length;
-            let half = Math.ceil(total / 2);
 
-            for (let i = 0; i < half; i++) {
-                let leftItem = warishList[i];
-                let rightIndex = i + half;
-                let rightItem = rightIndex < total ? warishList[rightIndex] : null;
+            // শুধুমাত্র নাম আছে এমন ওয়ারিশ ফিল্টার করা
+            let validWarish = warishList.filter(item => item.name.trim() !== '');
+            let activeCount = validWarish.length;
+
+            let totalRows = Math.max(Math.ceil(warishList.length / 2), 5); 
+            let currentNo = 1;
+
+            for (let i = 0; i < totalRows; i++) {
+                let leftItem = warishList[i * 2];
+                let rightItem = warishList[i * 2 + 1];
+
+                let leftNo = (leftItem && leftItem.name.trim() !== '') ? toBanglaDigit(currentNo++) : '';
+                let rightNo = (rightItem && rightItem.name.trim() !== '') ? toBanglaDigit(currentNo++) : '';
 
                 let tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td>${toBanglaDigit(i + 1)}</td>
-                    <td contenteditable="true" oninput="updateWarishData(${i}, 'name', this.innerText)">${leftItem ? leftItem.name : ''}</td>
-                    <td contenteditable="true" oninput="updateWarishData(${i}, 'rel', this.innerText)">${leftItem ? leftItem.rel : ''}</td>
-                    <td contenteditable="true" oninput="updateWarishData(${i}, 'age', this.innerText)">${leftItem ? leftItem.age : ''}</td>
+                    <td>${leftNo}</td>
+                    <td contenteditable="true" oninput="updateWarishData(${i * 2}, 'name', this.innerText)">${leftItem ? leftItem.name : ''}</td>
+                    <td contenteditable="true" oninput="updateWarishData(${i * 2}, 'rel', this.innerText)">${leftItem ? leftItem.rel : ''}</td>
+                    <td contenteditable="true" oninput="updateWarishData(${i * 2}, 'age', this.innerText)">${leftItem ? leftItem.age : ''}</td>
                     
-                    <td>${rightItem ? toBanglaDigit(rightIndex + 1) : ''}</td>
-                    <td contenteditable="true" ${rightItem ? `oninput="updateWarishData(${rightIndex}, 'name', this.innerText)"` : ''}>${rightItem ? rightItem.name : ''}</td>
-                    <td contenteditable="true" ${rightItem ? `oninput="updateWarishData(${rightIndex}, 'rel', this.innerText)"` : ''}>${rightItem ? rightItem.rel : ''}</td>
-                    <td contenteditable="true" ${rightItem ? `oninput="updateWarishData(${rightIndex}, 'age', this.innerText)"` : ''}>${rightItem ? rightItem.age : ''}</td>
+                    <td>${rightNo}</td>
+                    <td contenteditable="true" oninput="updateWarishData(${i * 2 + 1}, 'name', this.innerText)">${rightItem ? rightItem.name : ''}</td>
+                    <td contenteditable="true" oninput="updateWarishData(${i * 2 + 1}, 'rel', this.innerText)">${rightItem ? rightItem.rel : ''}</td>
+                    <td contenteditable="true" oninput="updateWarishData(${i * 2 + 1}, 'age', this.innerText)">${rightItem ? rightItem.age : ''}</td>
                 `;
                 tbody.appendChild(tr);
             }
 
-            document.getElementById('totalWarishCount').innerText = toBanglaDigit(total);
+            document.getElementById('totalWarishCount').innerText = toBanglaDigit(activeCount);
         }
 
         function updateWarishData(index, field, value) {
-            if (warishList[index]) {
-                warishList[index][field] = value;
+            // যদি ইনডেক্স ডাটা অ্যারেতে না থাকে, তবে তা তৈরি করবে
+            while (warishList.length <= index) {
+                warishList.push({ name: '', rel: '', age: '' });
             }
+            warishList[index][field] = value;
+            renderWarishTable();
         }
 
-        // ওয়ারিশ যোগ করা
         function addWarish() {
             warishList.push({ name: '', rel: '', age: '' });
             renderWarishTable();
         }
 
-        // ওয়ারিশ কমানো
         function removeWarish() {
             if (warishList.length > 1) {
                 warishList.pop();
