@@ -23,6 +23,40 @@
             padding: 20px;
         }
 
+        /* বাটনের ওপরে মাঝখানে সুন্দর ক্রেডিট কার্ড */
+        .top-credit-banner {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%);
+            border: 1px solid #d6e0f5;
+            padding: 8px 22px;
+            border-radius: 999px;
+            box-shadow: 0 3px 10px rgba(0, 43, 128, 0.08);
+            margin-bottom: 14px;
+            font-size: 13px;
+            color: #2c3e50;
+            text-align: center;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .top-credit-banner strong {
+            color: #002b80;
+            font-weight: bold;
+        }
+
+        .top-credit-banner a {
+            color: #6200ea;
+            text-decoration: none;
+            font-weight: bold;
+            border-bottom: 1px dashed #6200ea;
+            padding-bottom: 1px;
+        }
+
+        .top-credit-banner a:hover {
+            color: #4b00c2;
+            border-bottom-style: solid;
+        }
+
         /* কন্ট্রোল প্যানেল (প্রিন্টে/PDF-এ আসবে না) */
         .controls {
             background: #ffffff;
@@ -33,6 +67,7 @@
             display: flex;
             gap: 10px;
             align-items: center;
+            justify-content: center;
             flex-wrap: wrap;
         }
 
@@ -72,18 +107,6 @@
         }
         .btn-remove:hover {
             background-color: #bf2600;
-        }
-
-        .screen-credit {
-            font-size: 12px;
-            color: #555;
-            margin-left: 6px;
-        }
-
-        .screen-credit a {
-            color: #0052cc;
-            text-decoration: none;
-            font-weight: bold;
         }
 
         /* মূল সনদপত্র পেজ লেআউট (A4 সাইজ) */
@@ -206,7 +229,7 @@
         .address-line {
             display: flex;
             flex-wrap: wrap;
-            gap: 4px 8px;
+            gap: 4px 10px;
             align-items: center;
         }
 
@@ -215,7 +238,8 @@
         }
 
         .addr-val {
-            min-width: 25px;
+            min-width: 45px;
+            display: inline-block;
         }
 
         /* ওয়ারিশ তালিকা টেবিল */
@@ -290,7 +314,7 @@
             background-color: #fff9c4;
         }
 
-        /* প্রিন্ট ও PDF মিডিয়া কোয়েরি: কোনো ক্রেডিট বা বাটন আসবে না */
+        /* প্রিন্ট ও PDF মিডিয়া কোয়েরি */
         @media print {
             @page {
                 size: A4;
@@ -300,7 +324,7 @@
                 background: #fff !important;
                 padding: 0 !important;
             }
-            .controls, .screen-credit {
+            .top-credit-banner, .controls {
                 display: none !important;
                 visibility: hidden !important;
             }
@@ -319,13 +343,19 @@
 </head>
 <body>
 
-    <!-- প্রিন্ট ও কন্ট্রোল বাটন (শুধুমাত্র স্ক্রিনে দেখাবে, PDF/প্রিন্টে আসবে না) -->
+    <!-- বাটনের ওপরে মাঝখানে ক্রেডিট কার্ড (শুধুমাত্র স্ক্রিনে দেখাবে, PDF/প্রিন্টে আসবে না) -->
+    <div class="top-credit-banner">
+        <span>Developed by <strong>Rafi</strong></span>
+        <span>•</span>
+        <a href="https://rafit.cyou" target="_blank">rafit.cyou</a>
+    </div>
+
+    <!-- প্রিন্ট ও কন্ট্রোল বাটন -->
     <div class="controls">
         <button class="btn" onclick="generateRandomSanad()">র্যান্ডম নম্বর তৈরি করুন</button>
         <button class="btn btn-add" onclick="addWarishRow()">+ ওয়ারিশ রো যোগ করুন</button>
         <button class="btn btn-remove" onclick="removeWarishRow()">- ওয়ারিশ রো কমান</button>
-        <button class="btn btn-success" onclick="window.print()">A4 প্রিন্ট / PDF ডাউনলোড</button>
-        <span class="screen-credit">Developed by <a href="https://rafit.cyou" target="_blank">Rafi</a> | <a href="https://rafit.cyou" target="_blank">rafit.cyou</a></span>
+        <button class="btn btn-success" onclick="downloadWithLiveDate()">A4 প্রিন্ট / PDF ডাউনলোড</button>
     </div>
 
     <!-- মূল ওয়ারিশ সনদপত্র (A4 পেজ) -->
@@ -362,18 +392,18 @@
             <tr>
                 <td class="info-label">নাম</td>
                 <td class="info-colon">:</td>
-                <td contenteditable="true">মৃত মনোয়ারা খাতুন</td>
+                <td contenteditable="true"></td>
             </tr>
             <tr>
                 <td class="info-label">পিতা</td>
                 <td class="info-colon">:</td>
-                <td contenteditable="true">মৃত রূপচান বেপারী</td>
+                <td contenteditable="true"></td>
                 <td class="info-label">মাতা</td>
                 <td class="info-colon">:</td>
-                <td contenteditable="true">মৃত সবুরজান</td>
+                <td contenteditable="true"></td>
                 <td class="info-label">স্বামী</td>
                 <td class="info-colon">:</td>
-                <td contenteditable="true">মৃত আব্দুল রহমান</td>
+                <td contenteditable="true"></td>
             </tr>
             <tr>
                 <td class="info-label">আইডি</td>
@@ -388,12 +418,12 @@
                 <td class="info-colon">:</td>
                 <td colspan="7">
                     <div class="address-line">
-                        <span class="addr-fixed">গ্রাম/মহল্লা:</span> <span class="addr-val" contenteditable="true">চর চালবান্ধা,</span>
+                        <span class="addr-fixed">গ্রাম/মহল্লা:</span> <span class="addr-val" contenteditable="true"></span>
                         <span class="addr-fixed">রোড/ব্লক/সেক্টর:</span> <span class="addr-val" contenteditable="true"></span>
-                        <span class="addr-fixed">পোস্ট অফিস:</span> <span class="addr-val" contenteditable="true">সিরাজপুর,</span>
-                        <span class="addr-fixed">ওয়ার্ড নং:</span> <span class="addr-val" contenteditable="true">৯,</span>
-                        <span class="addr-fixed">উপজেলা:</span> <span class="addr-val" contenteditable="true">সিঙ্গাইর,</span>
-                        <span class="addr-fixed">জেলা:</span> <span class="addr-val" contenteditable="true">মানিকগঞ্জ।</span>
+                        <span class="addr-fixed">পোস্ট অফিস:</span> <span class="addr-val" contenteditable="true"></span>
+                        <span class="addr-fixed">ওয়ার্ড নং:</span> <span class="addr-val" contenteditable="true"></span>
+                        <span class="addr-fixed">উপজেলা:</span> <span class="addr-val" contenteditable="true"></span>
+                        <span class="addr-fixed">জেলা:</span> <span class="addr-val" contenteditable="true"></span>
                     </div>
                 </td>
             </tr>
@@ -402,12 +432,12 @@
                 <td class="info-colon">:</td>
                 <td colspan="7">
                     <div class="address-line">
-                        <span class="addr-fixed">গ্রাম/মহল্লা:</span> <span class="addr-val" contenteditable="true">চর চালবান্ধা,</span>
+                        <span class="addr-fixed">গ্রাম/মহল্লা:</span> <span class="addr-val" contenteditable="true"></span>
                         <span class="addr-fixed">রোড/ব্লক/সেক্টর:</span> <span class="addr-val" contenteditable="true"></span>
-                        <span class="addr-fixed">পোস্ট অফিস:</span> <span class="addr-val" contenteditable="true">সিরাজপুর,</span>
-                        <span class="addr-fixed">ওয়ার্ড নং:</span> <span class="addr-val" contenteditable="true">৯,</span>
-                        <span class="addr-fixed">উপজেলা:</span> <span class="addr-val" contenteditable="true">সিঙ্গাইর,</span>
-                        <span class="addr-fixed">জেলা:</span> <span class="addr-val" contenteditable="true">মানিকগঞ্জ।</span>
+                        <span class="addr-fixed">পোস্ট অফিস:</span> <span class="addr-val" contenteditable="true"></span>
+                        <span class="addr-fixed">ওয়ার্ড নং:</span> <span class="addr-val" contenteditable="true"></span>
+                        <span class="addr-fixed">উপজেলা:</span> <span class="addr-val" contenteditable="true"></span>
+                        <span class="addr-fixed">জেলা:</span> <span class="addr-val" contenteditable="true"></span>
                     </div>
                 </td>
             </tr>
@@ -417,7 +447,7 @@
             অত্র ইউনিয়নের স্থায়ী অধিবাসী ছিলেন। মৃত্যুকালীন তিনি নিম্নলিখিত ওয়ারিশগণকে রাখিয়া মৃত্যু বরণ করেন।
         </div>
 
-        <!-- ওয়ারিশ তালিকা: ১ এর পাশে ২, নিচে ৩ এর পাশে ৪ -->
+        <!-- ওয়ারিশ তালিকা: ১ এর পাশে ২, নিচে ৩ এর পাশে ৪ (সব ঘর ফাঁকা) -->
         <table class="warish-table">
             <thead>
                 <tr>
@@ -437,7 +467,7 @@
         </table>
 
         <div class="total-count">
-            উত্তরাধিকারীর সংখ্যা: <span id="totalWarishCount">১০</span> জন
+            উত্তরাধিকারীর সংখ্যা: <span id="totalWarishCount">০</span> জন
         </div>
 
         <!-- ডিক্লারেশন লাইন -->
@@ -448,13 +478,13 @@
         <!-- সিগনেচার সেকশন -->
         <div class="signature-section">
             <div class="sig-box">
-                <span class="sig-label" contenteditable="true">তদন্তকারী:</span> <span class="sig-name" contenteditable="true">আলী হোসেন</span>
+                <span class="sig-label" contenteditable="true">তদন্তকারী:</span> <span class="sig-name" contenteditable="true"></span>
             </div>
             <div class="sig-box">
-                <span class="sig-label" contenteditable="true">আবেদনকারী:</span> <span class="sig-name" contenteditable="true">রায়হান</span>
+                <span class="sig-label" contenteditable="true">আবেদনকারী:</span> <span class="sig-name" contenteditable="true"></span>
             </div>
             <div class="sig-box">
-                <span class="sig-label" contenteditable="true">পিতা:</span> <span class="sig-name" contenteditable="true">মৃত আব্দুল রহমান</span>
+                <span class="sig-label" contenteditable="true">পিতা:</span> <span class="sig-name" contenteditable="true"></span>
             </div>
         </div>
     </div>
@@ -466,6 +496,22 @@
             return numStr.toString().split('').map(ch => {
                 return (ch >= '0' && ch <= '9') ? banglaDigits[parseInt(ch)] : ch;
             }).join('');
+        }
+
+        // বর্তমান লাইভ তারিখ (DD-MM-YYYY বাংলায়)
+        function getBanglaLiveDate() {
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = String(now.getFullYear());
+            return `${toBanglaDigit(day)}-${toBanglaDigit(month)}-${toBanglaDigit(year)}`;
+        }
+
+        // ডাউনলোড বা প্রিন্টের সময় লাইভ তারিখ বসিয়ে প্রিন্ট ওপেন করা
+        function downloadWithLiveDate() {
+            const dateEl = document.getElementById('sanadDate');
+            dateEl.innerText = getBanglaLiveDate();
+            window.print();
         }
 
         // র্যান্ডম ১৭ ডিজিটের সনদ
@@ -494,21 +540,9 @@
             });
         }
 
-        // ওয়ারিশ ডাটা (১, ২, ৩, ৪... ক্রমে)
-        let warishList = [
-            { name: '', rel: '', age: '' },     // ১ (বামে প্রথম রো)
-            { name: '', rel: '', age: '' },      // ২ (ডানে প্রথম রো)
-            { name: '', rel: '', age: '' },       // ৩ (বামে দ্বিতীয় রো)
-            { name: '', rel: '', age: '' },  // ৪ (ডানে দ্বিতীয় রো)
-            { name: '', rel: '', age: '' },  // ৫
-            { name: '', rel: '', age: '' },       // ৬
-            { name: '', rel: '', age: '' },// ৭
-            { name: '', rel: '', age: '' },// ৮
-            { name: '', rel: '', age: '' }, // ৯
-            { name: '', rel: '', age: '' }       // ১০
-        ];
-
-        let totalRows = 5; // শুরুতে ৫টি রো (১-১০ পর্যন্ত)
+        // ওয়ারিশ ডাটা শুরুতে ফাঁকা
+        let warishList = [];
+        let totalRows = 5; // শুরুতে ৫টি রো
 
         function recalculateSerialsAndCount() {
             const tbody = document.getElementById('warishTbody');
@@ -549,8 +583,6 @@
             tbody.innerHTML = '';
 
             for (let r = 0; r < totalRows; r++) {
-                // রো ০: বামে ১ (idx 0), ডানে ২ (idx 1)
-                // রো ১: বামে ৩ (idx 2), ডানে ৪ (idx 3)
                 const leftIdx = r * 2;
                 const rightIdx = r * 2 + 1;
 
@@ -604,8 +636,9 @@
         }
 
         window.onload = function() {
-            const initialDigits = ['২', '৪', '০', '৫', '৮', '৮', '২', '২', '৫', '১', '৭', '০', '৯', '১', '৯', '০', '৮'].slice(0, 17);
+            const initialDigits = ['২', '৪', '০', '৫', '৮', '৮', '২', '২', '৫', '১', '৭', '০', '৯', '১', '৯', '০', '৮'];
             renderSanadBox(initialDigits);
+            document.getElementById('sanadDate').innerText = getBanglaLiveDate();
             renderWarishTable();
         };
     </script>
