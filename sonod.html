@@ -29,7 +29,7 @@
             padding: 15px 25px;
             border-radius: 8px;
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            margin-bottom: 25px;
+            margin-bottom: 20px;
             display: flex;
             gap: 12px;
             align-items: center;
@@ -83,6 +83,13 @@
             box-shadow: 0 0 15px rgba(0,0,0,0.15);
             margin: 0 auto;
             position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .content-wrap {
+            width: 100%;
         }
 
         /* হেডার সেকশন */
@@ -103,7 +110,7 @@
             line-height: 1.3;
         }
 
-        /* শিরোনাম ও আন্ডারলাইন (ছবির হুবহু স্টাইল) */
+        /* শিরোনাম ও আন্ডারলাইন */
         .title-container {
             text-align: center;
             margin: 10px 0 12px 0;
@@ -155,24 +162,23 @@
             background-color: #fafafa;
         }
 
-        /* প্রারম্ভিক উক্তি - সামান্য ভেতরে আনা হয়েছে */
         .statement-intro {
             font-size: 13.5px;
             margin-bottom: 12px;
-            padding-left: 55px; /* ছবির মত ভেতরে আনা হয়েছে */
+            padding-left: 55px;
         }
 
         .statement-mid {
             font-size: 13.5px;
             margin-top: 10px;
             margin-bottom: 8px;
-            padding-left: 55px; /* ছবির মত ভেতরে আনা হয়েছে */
+            padding-left: 55px;
         }
 
-        /* ব্যাক্তিগত তথ্য টেবিল - সামান্য ভেতরে আনা হয়েছে */
+        /* ব্যাক্তিগত তথ্য টেবিল */
         .info-table {
             width: 90%;
-            margin: 0 auto 8px auto; /* সেন্টারে ও কিছুটা ভেতরে আনা হয়েছে */
+            margin: 0 auto 8px auto;
             border-collapse: collapse;
         }
 
@@ -183,15 +189,31 @@
         }
 
         .info-label {
-            width: 80px;
             font-weight: bold;
+            white-space: nowrap;
         }
 
         .info-colon {
             width: 15px;
         }
 
-        /* ওয়ারিশ তালিকা টেবিল (হালকা বর্ডার) */
+        /* ঠিকানা ফিল্ডের স্টাইলিং */
+        .address-line {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 8px;
+            align-items: center;
+        }
+
+        .addr-fixed {
+            font-weight: bold;
+        }
+
+        .addr-val {
+            min-width: 30px;
+        }
+
+        /* ওয়ারিশ তালিকা টেবিল */
         .warish-table {
             width: 100%;
             border-collapse: collapse;
@@ -211,7 +233,6 @@
             background-color: #fcfcfc;
         }
 
-        /* টোটাল সংখ্যা */
         .total-count {
             text-align: right;
             font-size: 12px;
@@ -221,7 +242,6 @@
             padding-right: 10px;
         }
 
-        /* পেজ নিচের অংশ */
         .declaration {
             font-size: 13px;
             font-weight: bold;
@@ -229,7 +249,6 @@
             padding-left: 20px;
         }
 
-        /* সিগনেচার সেকশন */
         .signature-section {
             display: flex;
             justify-content: space-between;
@@ -249,6 +268,22 @@
 
         .sig-name {
             font-weight: normal;
+        }
+
+        /* ফুটার ডেভেলপার ক্রেডিট */
+        .footer-credit {
+            text-align: center;
+            font-size: 11px;
+            color: #555;
+            margin-top: 25px;
+            padding-top: 8px;
+            border-top: 1px dashed #ddd;
+        }
+
+        .footer-credit a {
+            color: #0052cc;
+            text-decoration: none;
+            font-weight: bold;
         }
 
         /* সম্পাদনা ক্ষেত্র ইডিটেবল করার স্টাইল */
@@ -290,123 +325,148 @@
 
     <!-- প্রিন্ট ও কন্ট্রোল বাটন -->
     <div class="controls">
-        <button class="btn" onclick="generateRandomSanad()">র্যান্ডম সনদ নম্বর</button>
-        <button class="btn btn-add" onclick="addWarish()">+ ওয়ারিশ যোগ করুন</button>
-        <button class="btn btn-remove" onclick="removeWarish()">- ওয়ারিশ কমান</button>
+        <button class="btn" onclick="generateRandomSanad()">র্যান্ডম নম্বর তৈরি করুন</button>
+        <button class="btn btn-add" onclick="addWarishRow()">+ ওয়ারিশ রো যোগ করুন</button>
+        <button class="btn btn-remove" onclick="removeWarishRow()">- ওয়ারিশ রো কমান</button>
         <button class="btn btn-success" onclick="window.print()">A4 প্রিন্ট / PDF ডাউনলোড</button>
+        <span style="font-size: 12px; color: #666; margin-left: 10px;">Developed by <strong>Rafi</strong> | <a href="https://rafit.cyou" target="_blank">rafit.cyou</a></span>
     </div>
 
     <!-- মূল ওয়ারিশ সনদপত্র -->
     <div class="certificate-page">
-        
-        <!-- হেডার -->
-        <div class="header">
-            <h1 contenteditable="true">চাান্দহর ইউনিয়ন পরিষদ</h1>
-            <p contenteditable="true">সিঙ্গাইর, মানিকগঞ্জ।</p>
-            <p contenteditable="true">মোবাইলঃ ০১৭১৭-০১১৮১০, ই-মেইলঃ chandharup1960@gmail.com</p>
-            <p contenteditable="true">ওয়েব সাইট: manikganj.digitalunionsoft.com</p>
-        </div>
+        <div class="content-wrap">
+            <!-- হেডার -->
+            <div class="header">
+                <h1 contenteditable="true">চাান্দহর ইউনিয়ন পরিষদ</h1>
+                <p contenteditable="true">সিঙ্গাইর, মানিকগঞ্জ।</p>
+                <p contenteditable="true">মোবাইলঃ ০১৭১৭-০১১৮১০, ই-মেইলঃ chandharup1960@gmail.com</p>
+                <p contenteditable="true">ওয়েব সাইট: manikganj.digitalunionsoft.com</p>
+            </div>
 
-        <!-- টাইটেল -->
-        <div class="title-container">
-            <span class="title-text" contenteditable="true">ওয়ারিশ সনদপত্র যাচাই</span>
-        </div>
+            <!-- টাইটেল -->
+            <div class="title-container">
+                <span class="title-text" contenteditable="true">ওয়ারিশ সনদপত্র যাচাই</span>
+            </div>
 
-        <!-- একক হালকা বক্সের ভেতরে সনদ নম্বর ও তারিখ -->
-        <table class="sanad-bar">
-            <tr id="sanadRow">
-                <td class="sanad-label-cell">সনদ নং :</td>
-                <!-- ১৭ টি ডিজিট ডায়নামিকভাবে বসবে -->
-                <td class="sanad-date-cell">তারিখ: <span contenteditable="true" id="sanadDate">১৫-০২-২০২৪</span></td>
-            </tr>
-        </table>
-
-        <!-- প্রারম্ভিক উক্তি (ভেতরে আনা হয়েছে) -->
-        <div class="statement-intro" contenteditable="true">
-            এই মর্মে প্রত্যয়ন পত্র প্রদান করা যাইতেছে যে,
-        </div>
-
-        <!-- ব্যাক্তিগত তথ্যাবলী (ভেতরে আনা হয়েছে) -->
-        <table class="info-table">
-            <tr>
-                <td class="info-label">নাম</td>
-                <td class="info-colon">:</td>
-                <td contenteditable="true">মৃত মনোয়ারা খাতুন</td>
-            </tr>
-            <tr>
-                <td class="info-label">পিতা</td>
-                <td class="info-colon">:</td>
-                <td contenteditable="true">মৃত রূপচান বেপারী</td>
-                <td class="info-label">মাতা</td>
-                <td class="info-colon">:</td>
-                <td contenteditable="true">মৃত সবুরজান</td>
-                <td class="info-label">স্বামী</td>
-                <td class="info-colon">:</td>
-                <td contenteditable="true">মৃত আব্দুল রহমান</td>
-            </tr>
-            <tr>
-                <td class="info-label">আইডি</td>
-                <td class="info-colon">:</td>
-                <td contenteditable="true"></td>
-                <td class="info-label">মৃত্যু নিবন্ধন নং</td>
-                <td class="info-colon">:</td>
-                <td contenteditable="true"></td>
-            </tr>
-            <tr>
-                <td class="info-label">স্থায়ী ঠিকানা</td>
-                <td class="info-colon">:</td>
-                <td colspan="7" contenteditable="true">গ্রাম/মহল্লা: চর চালবান্ধা, রোড/ব্লক/সেক্টর: পোস্ট অফিস: সিরাজপুর, ওয়ার্ড নং: ৯, উপজেলা: সিঙ্গাইর, জেলা: মানিকগঞ্জ।</td>
-            </tr>
-            <tr>
-                <td class="info-label">বর্তমান ঠিকানা</td>
-                <td class="info-colon">:</td>
-                <td colspan="7" contenteditable="true">গ্রাম/মহল্লা: চর চালবান্ধা, রোড/ব্লক/সেক্টর: পোস্ট অফিস: সিরাজপুর, ওয়ার্ড নং: ৯, উপজেলা: সিঙ্গাইর, জেলা: মানিকগঞ্জ।</td>
-            </tr>
-        </table>
-
-        <div class="statement-mid" contenteditable="true">
-            অত্র ইউনিয়নের স্থায়ী অধিবাসী ছিলেন। মৃত্যুকালীন তিনি নিম্নলিখিত ওয়ারিশগণকে রাখিয়া মৃত্যু বরণ করেন।
-        </div>
-
-        <!-- ওয়ারিশ তালিকা (ডায়নামিক টেবিল) -->
-        <table class="warish-table">
-            <thead>
-                <tr>
-                    <th style="width: 6%;">ক্রঃ নং</th>
-                    <th style="width: 25%;">নাম</th>
-                    <th style="width: 12%;">সম্পর্ক</th>
-                    <th style="width: 7%;">বয়স</th>
-                    <th style="width: 6%;">ক্রঃ নং</th>
-                    <th style="width: 25%;">নাম</th>
-                    <th style="width: 12%;">সম্পর্ক</th>
-                    <th style="width: 7%;">বয়স</th>
+            <!-- একক হালকা বক্সের ভেতরে সনদ নম্বর ও তারিখ -->
+            <table class="sanad-bar">
+                <tr id="sanadRow">
+                    <td class="sanad-label-cell">সনদ নং :</td>
+                    <!-- ১৭ টি ডিজিট ডাইনামিকভাবে বসবে -->
+                    <td class="sanad-date-cell">তারিখ: <span contenteditable="true" id="sanadDate">১৫-০২-২০২৪</span></td>
                 </tr>
-            </thead>
-            <tbody id="warishTbody">
-                <!-- ডায়নামিক ওয়ারিশ রো জেনারেট হবে -->
-            </tbody>
-        </table>
+            </table>
 
-        <div class="total-count">
-            উত্তরাধিকারীর সংখ্যা: <span id="totalWarishCount">১০</span> জন
+            <!-- প্রারম্ভিক উক্তি -->
+            <div class="statement-intro" contenteditable="true">
+                এই মর্মে প্রত্যয়ন পত্র প্রদান করা যাইতেছে যে,
+            </div>
+
+            <!-- ব্যাক্তিগত তথ্যাবলী (ফিক্সড লেবেল & ইডিটেবল ভ্যালু) -->
+            <table class="info-table">
+                <tr>
+                    <td class="info-label">নাম</td>
+                    <td class="info-colon">:</td>
+                    <td contenteditable="true">মৃত মনোয়ারা খাতুন</td>
+                </tr>
+                <tr>
+                    <td class="info-label">পিতা</td>
+                    <td class="info-colon">:</td>
+                    <td contenteditable="true">মৃত রূপচান বেপারী</td>
+                    <td class="info-label">মাতা</td>
+                    <td class="info-colon">:</td>
+                    <td contenteditable="true">মৃত সবুরজান</td>
+                    <td class="info-label">স্বামী</td>
+                    <td class="info-colon">:</td>
+                    <td contenteditable="true">মৃত আব্দুল রহমান</td>
+                </tr>
+                <tr>
+                    <td class="info-label">আইডি</td>
+                    <td class="info-colon">:</td>
+                    <td contenteditable="true"></td>
+                    <td class="info-label">মৃত্যু নিবন্ধন নং</td>
+                    <td class="info-colon">:</td>
+                    <td contenteditable="true"></td>
+                </tr>
+                <tr>
+                    <td class="info-label">স্থায়ী ঠিকানা</td>
+                    <td class="info-colon">:</td>
+                    <td colspan="7">
+                        <div class="address-line">
+                            <span class="addr-fixed">গ্রাম/মহল্লা:</span> <span class="addr-val" contenteditable="true">চর চালবান্ধা,</span>
+                            <span class="addr-fixed">রোড/ব্লক/সেক্টর:</span> <span class="addr-val" contenteditable="true"></span>
+                            <span class="addr-fixed">পোস্ট অফিস:</span> <span class="addr-val" contenteditable="true">সিরাজপুর,</span>
+                            <span class="addr-fixed">ওয়ার্ড নং:</span> <span class="addr-val" contenteditable="true">৯,</span>
+                            <span class="addr-fixed">উপজেলা:</span> <span class="addr-val" contenteditable="true">সিঙ্গাইর,</span>
+                            <span class="addr-fixed">জেলা:</span> <span class="addr-val" contenteditable="true">মানিকগঞ্জ।</span>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="info-label">বর্তমান ঠিকানা</td>
+                    <td class="info-colon">:</td>
+                    <td colspan="7">
+                        <div class="address-line">
+                            <span class="addr-fixed">গ্রাম/মহল্লা:</span> <span class="addr-val" contenteditable="true">চর চালবান্ধা,</span>
+                            <span class="addr-fixed">রোড/ব্লক/সেক্টর:</span> <span class="addr-val" contenteditable="true"></span>
+                            <span class="addr-fixed">পোস্ট অফিস:</span> <span class="addr-val" contenteditable="true">সিরাজপুর,</span>
+                            <span class="addr-fixed">ওয়ার্ড নং:</span> <span class="addr-val" contenteditable="true">৯,</span>
+                            <span class="addr-fixed">উপজেলা:</span> <span class="addr-val" contenteditable="true">সিঙ্গাইর,</span>
+                            <span class="addr-fixed">জেলা:</span> <span class="addr-val" contenteditable="true">মানিকগঞ্জ।</span>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="statement-mid" contenteditable="true">
+                অত্র ইউনিয়নের স্থায়ী অধিবাসী ছিলেন। মৃত্যুকালীন তিনি নিম্নলিখিত ওয়ারিশগণকে রাখিয়া মৃত্যু বরণ করেন।
+            </div>
+
+            <!-- ওয়ারিশ তালিকা (১ এর নিচে ৩, ২ এর নিচে ৪ ক্রমানুসারে) -->
+            <table class="warish-table">
+                <thead>
+                    <tr>
+                        <th style="width: 6%;">ক্রঃ নং</th>
+                        <th style="width: 25%;">নাম</th>
+                        <th style="width: 12%;">সম্পর্ক</th>
+                        <th style="width: 7%;">বয়স</th>
+                        <th style="width: 6%;">ক্রঃ নং</th>
+                        <th style="width: 25%;">নাম</th>
+                        <th style="width: 12%;">সম্পর্ক</th>
+                        <th style="width: 7%;">বয়স</th>
+                    </tr>
+                </thead>
+                <tbody id="warishTbody">
+                    <!-- ডায়নামিক ওয়ারিশ রো জেনারেট হবে -->
+                </tbody>
+            </table>
+
+            <div class="total-count">
+                উত্তরাধিকারীর সংখ্যা: <span id="totalWarishCount">০</span> জন
+            </div>
+
+            <!-- ডিক্লারেশন লাইন -->
+            <div class="declaration" contenteditable="true">
+                আমি মৃত্যের বিদেহী আত্মার মাগফেরাত এবং ওয়ারিশগণের মঙ্গল কামনা করি।
+            </div>
+
+            <!-- সিগনেচার সেকশন -->
+            <div class="signature-section">
+                <div class="sig-box">
+                    <span class="sig-label" contenteditable="true">তদন্তকারী:</span> <span class="sig-name" contenteditable="true">আলী হোসেন</span>
+                </div>
+                <div class="sig-box">
+                    <span class="sig-label" contenteditable="true">আবেদনকারী:</span> <span class="sig-name" contenteditable="true">রায়হান</span>
+                </div>
+                <div class="sig-box">
+                    <span class="sig-label" contenteditable="true">পিতা:</span> <span class="sig-name" contenteditable="true">মৃত আব্দুল রহমান</span>
+                </div>
+            </div>
         </div>
 
-        <!-- ডিক্লারেশন লাইন -->
-        <div class="declaration" contenteditable="true">
-            আমি মৃত্যের বিদেহী আত্মার মাগফেরাত এবং ওয়ারিশগণের মঙ্গল কামনা করি।
-        </div>
-
-        <!-- সিগনেচার সেকশন -->
-        <div class="signature-section">
-            <div class="sig-box">
-                <span class="sig-label" contenteditable="true">তদন্তকারী:</span> <span class="sig-name" contenteditable="true">আলী হোসেন</span>
-            </div>
-            <div class="sig-box">
-                <span class="sig-label" contenteditable="true">আবেদনকারী:</span> <span class="sig-name" contenteditable="true">রায়হান</span>
-            </div>
-            <div class="sig-box">
-                <span class="sig-label" contenteditable="true">পিতা:</span> <span class="sig-name" contenteditable="true">মৃত আব্দুল রহমান</span>
-            </div>
+        <!-- পেজ ফুটার মেটা -->
+        <div class="footer-credit">
+            Developed by <a href="https://rafit.cyou" target="_blank">Rafi</a> | Website: <a href="https://rafit.cyou" target="_blank">rafit.cyou</a>
         </div>
 
     </div>
@@ -446,7 +506,7 @@
             });
         }
 
-        // ডায়নামিক ওয়ারিশ ডাটা লিস্ট
+        // ডিফল্ট ১০ জন ওয়ারিশ ডাটা
         let warishList = [
             { name: 'আঃ রাজ্জাক', rel: 'স্বামী', age: '' },
             { name: 'শাহানাজ', rel: 'কন্যা', age: '' },
@@ -460,35 +520,38 @@
             { name: 'বায়জিদ', rel: 'পুত্র', age: '' }
         ];
 
+        let totalRows = 5; // শুরুতে ৫টি রো (১০ জনের জায়গা)
+
         function renderWarishTable() {
             const tbody = document.getElementById('warishTbody');
             tbody.innerHTML = '';
 
-            // শুধুমাত্র নাম আছে এমন ওয়ারিশ ফিল্টার করা
-            let validWarish = warishList.filter(item => item.name.trim() !== '');
-            let activeCount = validWarish.length;
+            let activeCount = 0;
 
-            let totalRows = Math.max(Math.ceil(warishList.length / 2), 5); 
-            let currentNo = 1;
+            for (let r = 0; r < totalRows; r++) {
+                let leftIndex = r * 2;         // বেজোড় ইনডেক্স ক্রম (১, ৩, ৫, ৭...)
+                let rightIndex = r * 2 + 1;     // জোড় ইনডেক্স ক্রম (২, ৪, ৬, ৮...)
 
-            for (let i = 0; i < totalRows; i++) {
-                let leftItem = warishList[i * 2];
-                let rightItem = warishList[i * 2 + 1];
+                let leftItem = warishList[leftIndex] || { name: '', rel: '', age: '' };
+                let rightItem = warishList[rightIndex] || { name: '', rel: '', age: '' };
 
-                let leftNo = (leftItem && leftItem.name.trim() !== '') ? toBanglaDigit(currentNo++) : '';
-                let rightNo = (rightItem && rightItem.name.trim() !== '') ? toBanglaDigit(currentNo++) : '';
+                if (leftItem.name.trim() !== '') activeCount++;
+                if (rightItem.name.trim() !== '') activeCount++;
+
+                let leftNo = (leftItem.name.trim() !== '') ? toBanglaDigit(leftIndex + 1) : '';
+                let rightNo = (rightItem.name.trim() !== '') ? toBanglaDigit(rightIndex + 1) : '';
 
                 let tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td>${leftNo}</td>
-                    <td contenteditable="true" oninput="updateWarishData(${i * 2}, 'name', this.innerText)">${leftItem ? leftItem.name : ''}</td>
-                    <td contenteditable="true" oninput="updateWarishData(${i * 2}, 'rel', this.innerText)">${leftItem ? leftItem.rel : ''}</td>
-                    <td contenteditable="true" oninput="updateWarishData(${i * 2}, 'age', this.innerText)">${leftItem ? leftItem.age : ''}</td>
+                    <td contenteditable="true" oninput="updateWarishData(${leftIndex}, 'name', this.innerText)">${leftItem.name}</td>
+                    <td contenteditable="true" oninput="updateWarishData(${leftIndex}, 'rel', this.innerText)">${leftItem.rel}</td>
+                    <td contenteditable="true" oninput="updateWarishData(${leftIndex}, 'age', this.innerText)">${leftItem.age}</td>
                     
                     <td>${rightNo}</td>
-                    <td contenteditable="true" oninput="updateWarishData(${i * 2 + 1}, 'name', this.innerText)">${rightItem ? rightItem.name : ''}</td>
-                    <td contenteditable="true" oninput="updateWarishData(${i * 2 + 1}, 'rel', this.innerText)">${rightItem ? rightItem.rel : ''}</td>
-                    <td contenteditable="true" oninput="updateWarishData(${i * 2 + 1}, 'age', this.innerText)">${rightItem ? rightItem.age : ''}</td>
+                    <td contenteditable="true" oninput="updateWarishData(${rightIndex}, 'name', this.innerText)">${rightItem.name}</td>
+                    <td contenteditable="true" oninput="updateWarishData(${rightIndex}, 'rel', this.innerText)">${rightItem.rel}</td>
+                    <td contenteditable="true" oninput="updateWarishData(${rightIndex}, 'age', this.innerText)">${rightItem.age}</td>
                 `;
                 tbody.appendChild(tr);
             }
@@ -497,7 +560,6 @@
         }
 
         function updateWarishData(index, field, value) {
-            // যদি ইনডেক্স ডাটা অ্যারেতে না থাকে, তবে তা তৈরি করবে
             while (warishList.length <= index) {
                 warishList.push({ name: '', rel: '', age: '' });
             }
@@ -505,14 +567,14 @@
             renderWarishTable();
         }
 
-        function addWarish() {
-            warishList.push({ name: '', rel: '', age: '' });
+        function addWarishRow() {
+            totalRows++;
             renderWarishTable();
         }
 
-        function removeWarish() {
-            if (warishList.length > 1) {
-                warishList.pop();
+        function removeWarishRow() {
+            if (totalRows > 1) {
+                totalRows--;
                 renderWarishTable();
             }
         }
