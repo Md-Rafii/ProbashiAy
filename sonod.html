@@ -230,7 +230,7 @@
             text-align: left;
         }
 
-        /* আইডি ও মৃত্যু নিবন্ধন নং লাইন */
+        /* আইডি ও মৃত্যু নিবন্ধন নং লাইন (কোনো আন্ডারলাইন নেই) */
         .id-death-wrap {
             display: flex;
             align-items: baseline;
@@ -242,6 +242,14 @@
             display: inline-flex;
             align-items: baseline;
             gap: 4px;
+        }
+
+        .plain-field {
+            display: inline-block;
+            min-width: 85px;
+            padding: 0 3px;
+            line-height: 1.25;
+            border-bottom: none;
         }
 
         /* পিতা, মাতা, স্বামী এক লাইনে ও কাছাকাছি কোলন */
@@ -273,7 +281,11 @@
             min-width: auto;
         }
 
-        /* ঠিকানা ফিল্ডের স্টাইলিং: ওয়ার্ড নং উপরের লাইনে, জেলা নিচের লাইনে */
+        /* ঠিকানা ফিল্ডের স্টাইলিং: উপরের 'গ্রাম/মহল্লা:' এর সাথে বরাবর শুরু */
+        .address-row-cell {
+            padding-left: 18px !important;
+        }
+
         .address-block {
             line-height: 1.55;
             font-size: 13px;
@@ -285,7 +297,7 @@
         }
 
         .addr-val {
-            min-width: 44px;
+            min-width: 52px;
             padding: 0 3px;
             display: inline-block;
             border-bottom: 1px dotted #555;
@@ -334,6 +346,7 @@
             padding-left: 20px;
         }
 
+        /* সিগনেচার সেকশন: লেবেল ফিক্সড ও লেখার ঘরে আন্ডারলাইন */
         .signature-section {
             display: flex;
             justify-content: space-between;
@@ -353,6 +366,16 @@
 
         .sig-name {
             font-weight: normal;
+            display: inline-block;
+            min-width: 90px;
+            padding: 0 4px;
+            border-bottom: 1px dotted #555;
+            line-height: 1.25;
+        }
+
+        .sig-name.filled {
+            border-bottom: none;
+            min-width: auto;
         }
 
         /* সম্পাদনা ক্ষেত্র ইডিটেবল করার স্টাইল */
@@ -470,11 +493,11 @@
                     <div class="id-death-wrap">
                         <span class="id-death-item">
                             <span class="info-label">আইডি</span><span>:</span>
-                            <span class="underline-field auto-underline" style="min-width: 90px;" contenteditable="true"></span>
+                            <span class="plain-field" contenteditable="true"></span>
                         </span>
                         <span class="id-death-item">
                             <span class="info-label">মৃত্যু নিবন্ধন নং</span><span>:</span>
-                            <span class="underline-field auto-underline" style="min-width: 110px;" contenteditable="true"></span>
+                            <span class="plain-field" contenteditable="true"></span>
                         </span>
                     </div>
                 </td>
@@ -482,7 +505,7 @@
             <tr>
                 <td class="info-label">স্থায়ী ঠিকানা</td>
                 <td class="info-colon">:</td>
-                <td>
+                <td class="address-row-cell">
                     <div class="address-block">
                         <span class="addr-fixed">গ্রাম/মহল্লা:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
                         <span class="addr-fixed">রোড/ব্লক/সেক্টর:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
@@ -496,7 +519,7 @@
             <tr>
                 <td class="info-label">বর্তমান ঠিকানা</td>
                 <td class="info-colon">:</td>
-                <td>
+                <td class="address-row-cell">
                     <div class="address-block">
                         <span class="addr-fixed">গ্রাম/মহল্লা:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
                         <span class="addr-fixed">রোড/ব্লক/সেক্টর:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
@@ -544,13 +567,13 @@
         <!-- সিগনেচার সেকশন -->
         <div class="signature-section">
             <div class="sig-box">
-                <span class="sig-label" contenteditable="true">তদন্তকারী:</span> <span class="sig-name" contenteditable="true"></span>
+                <span class="sig-label">তদন্তকারী:</span> <span class="sig-name auto-underline" contenteditable="true"></span>
             </div>
             <div class="sig-box">
-                <span class="sig-label" contenteditable="true">আবেদনকারী:</span> <span class="sig-name" contenteditable="true"></span>
+                <span class="sig-label">আবেদনকারী:</span> <span class="sig-name auto-underline" contenteditable="true"></span>
             </div>
             <div class="sig-box">
-                <span class="sig-label" contenteditable="true">পিতা:</span> <span class="sig-name" contenteditable="true"></span>
+                <span class="sig-label">পিতা:</span> <span class="sig-name auto-underline" contenteditable="true"></span>
             </div>
         </div>
     </div>
