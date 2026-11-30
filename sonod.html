@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ওয়ারিশ সনদপত্র যাচাই - চাঁদহর ইউনিয়ন পরিষদ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Bengali Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- html2pdf Library for PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Hind Siliguri', 'Anek Bangla', sans-serif;
+            background-color: #334155;
+            color: #0f172a;
+        }
+
+        .header-title {
+            font-family: 'Noto Serif Bengali', 'Anek Bangla', serif;
+        }
+
+        .bengali-num {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        /* Certificate A4 Page exact layout */
+        .a4-page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 8mm 12mm 10mm 12mm;
+            margin: 0 auto;
+            background: #ffffff;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        /* Certificate Table Styling matching original image */
+        .cert-table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        .cert-table th, .cert-table td {
+            border: 1px solid #000000;
+            padding: 2px 4px;
+            text-align: center;
+            font-size: 13px;
+            height: 22px;
+        }
+        .cert-table th {
+            background-color: #ffffff;
+            font-weight: 700;
+        }
+
+        /* Single thick underline directly attached under Header Title with ZERO gap */
+        .title-single-underline {
+            display: inline-block;
+            border-bottom: 2.5px solid #000;
+            padding-bottom: 0px;
+            margin-top: 0px;
+            line-height: 1.0;
+        }
+
+        /* Digit Box for Certificate Number */
+        .cert-digit-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 17px;
+            height: 19px;
+            border: 1px solid #000;
+            font-weight: 700;
+            font-size: 12px;
+            margin: 0 0.5px;
+            background-color: #fff;
+            color: #000;
+        }
+
+        /* Editable elements visual indicators on hover */
+        [contenteditable="true"] {
+            outline: none;
+            transition: background-color 0.15s ease;
+        }
+        [contenteditable="true"]:hover {
+            background-color: #eff6ff;
+            box-shadow: 0 0 0 1px #3b82f6;
+        }
+        [contenteditable="true"]:focus {
+            background-color: #dbeafe;
+            box-shadow: 0 0 0 1.5px #1d4ed8;
+        }
+
+        /* Print CSS for clean A4 paper output */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .a4-page {
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+                height: 100vh;
+                padding: 6mm 10mm;
+            }
+            [contenteditable="true"]:hover, [contenteditable="true"]:focus {
+                background-color: transparent !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen py-6">
+
+    <!-- Top Action Control Bar -->
+    <div class="no-print max-w-4xl mx-auto mb-4 p-4 bg-slate-800 text-white rounded-lg shadow-lg flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+            <span class="font-bold text-lg text-yellow-400">ওয়ারিশ সনদ সম্পাদক</span>
+            <span class="text-xs bg-slate-700 px-2 py-1 rounded text-slate-300">A4 সাইজ রেডি</span>
+        </div>
+        
+        <div class="flex flex-wrap items-center gap-2">
+            <button onclick="generateRandomCertificateNo()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3 py-2 rounded transition flex items-center gap-1 shadow">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                র্যান্ডম সনদ নং
+            </button>
+
+            <button onclick="window.print()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded transition flex items-center gap-1 shadow">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                A4 প্রিন্ট / PDF ডাউনলোড
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Printable Certificate Canvas -->
+    <main class="flex justify-center">
+        <section id="certificate-document" class="a4-page text-black flex flex-col justify-between">
+            <div>
+                <!-- Top Header Section -->
+                <header class="text-center">
+                    <h2 contenteditable="true" class="header-title text-2xl font-bold text-blue-900 tracking-normal leading-tight">
+                        চান্দহর ইউনিয়ন পরিষদ
+                    </h2>
+                    <p contenteditable="true" class="text-xs font-bold text-black mt-0.5">
+                        বায়রা, সিঙ্গাইর, মানিকগঞ্জ-
+                    </p>
+                    <p contenteditable="true" class="text-[11px] text-black font-semibold">
+                        মোবাইল:০১৬১৭০১৬০১০, ই-মেইল: chandharup1960@gmail.com
+                    </p>
+                    <p contenteditable="true" class="text-[11px] text-black font-semibold">
+                        ওয়েব সাইট : manikganj.digitalunionsoft.com
+                    </p>
+                </header>
+
+                <!-- Main Certificate Title with Single Thick Underline attached directly to text -->
+                <div class="text-center mt-1 mb-1">
+                    <div class="title-single-underline">
+                        <h1 contenteditable="true" class="header-title text-base font-extrabold text-black px-1">
+                            ওয়ারিশ সনদপত্র যাচাই
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Certificate Serial Number Boxes & Date Bar -->
+                <div class="flex justify-between items-center text-xs font-bold border-t border-b border-black py-0.5 my-1 px-1">
+                    <div class="flex items-center gap-1">
+                        <span class="font-bold shrink-0">সনদ নং :</span>
+                        <div id="cert-number-boxes" class="flex items-center">
+                            <!-- Digit boxes rendered dynamically -->
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <span class="font-bold">তারিখঃ</span>
+                        <span id="cert-date" contenteditable="true" class="bengali-num">১৫-০২-২০২৪</span>
+                    </div>
+                </div>
+
+                <!-- Main Certifying Statement -->
+                <p contenteditable="true" class="text-xs font-semibold leading-relaxed my-2 pl-4">
+                    এই মর্মে প্রত্যয়ন পত্র প্রদান করা যাইতেছে যে,
+                </p>
+
+                <!-- Personal Particulars Section -->
+                <div class="text-xs font-semibold space-y-1.5 my-2">
+                    <div class="grid grid-cols-12 gap-1 items-baseline">
+                        <div class="col-span-1">নাম</div>
+                        <div class="col-span-5 flex"><span class="mr-1">:</span> <span contenteditable="true" class="font-bold flex-1">মৃত মেলেয়ারা খাতুন</span></div>
+                        <div class="col-span-1">মাতা</div>
+                        <div class="col-span-2 flex"><span class="mr-1">:</span> <span contenteditable="true" class="font-bold flex-1">মৃত সবেরজান</span></div>
+                        <div class="col-span-1">স্বামী</div>
+                        <div class="col-span-2 flex"><span class="mr-1">:</span> <span contenteditable="true" class="font-bold flex-1">মৃত আব্দুল রহমান</span></div>
+                    </div>
+
+                    <div class="grid grid-cols-12 gap-1 items-baseline">
+                        <div class="col-span-1">পিতা</div>
+                        <div class="col-span-5 flex"><span class="mr-1">:</span> <span contenteditable="true" class="font-bold flex-1">মৃত রূপচান বেপারী</span></div>
+                        <div class="col-span-2">মৃত্যু নিবন্ধন নং</div>
+                        <div class="col-span-4 flex"><span class="mr-1">:</span> <span contenteditable="true" class="font-bold flex-1"></span></div>
+                    </div>
+
+                    <div class="grid grid-cols-12 gap-1 items-baseline">
+                        <div class="col-span-2">ন্যাশনাল আইডি</div>
+                        <div class="col-span-10 flex"><span class="mr-1">:</span> <span contenteditable="true" class="font-bold flex-1"></span></div>
+                    </div>
+
+                    <div class="grid grid-cols-12 gap-1 items-baseline">
+                        <div class="col-span-2">স্থায়ী ঠিকানা</div>
+                        <div class="col-span-10 flex"><span class="mr-1">:</span> <span contenteditable="true" class="font-medium flex-1">গ্রাম/মহল্লা : চর মূলবর্গ, রোড/ব্লক/সেক্টর : পোষ্ট অফিস : সিরাজপুর , ওয়ার্ড নং : ৯ উপজেলা : সিঙ্গাইর জেলা : মানিকগঞ্জ</span></div>
+                    </div>
+
+                    <div class="grid grid-cols-12 gap-1 items-baseline">
+                        <div class="col-span-2">বর্তমান ঠিকানা</div>
+                        <div class="col-span-10 flex"><span class="mr-1">:</span> <span contenteditable="true" class="font-medium flex-1">গ্রাম/মহল্লা : চর মূলবর্গ, রোড/ব্লক/সেক্টর : পোষ্ট অফিস : সিরাজপুর , ওয়ার্ড নং : ৯ উপজেলা : সিঙ্গাইর জেলা : মানিকগঞ্জ</span></div>
+                    </div>
+                </div>
+
+                <!-- Sub Statement -->
+                <p contenteditable="true" class="text-xs font-semibold leading-relaxed my-3 text-center">
+                    অত্র ইউনিয়নের স্থায়ী অধিবাসী ছিলেন। মৃত্যুকাল তিনি নিম্নলিখিত ওয়ারিশগণকে রাখিয়া মৃত্যু বরণ করেন।
+                </p>
+
+                <!-- Inheritors Table Section -->
+                <div class="my-2">
+                    <table class="cert-table">
+                        <thead>
+                            <tr>
+                                <th class="w-[7%]">ক্রঃ নং</th>
+                                <th class="w-[28%]">নাম</th>
+                                <th class="w-[10%]">সম্পর্ক</th>
+                                <th class="w-[5%]">বয়স</th>
+                                <th class="w-[7%]">ক্রঃ নং</th>
+                                <th class="w-[28%]">নাম</th>
+                                <th class="w-[10%]">সম্পর্ক</th>
+                                <th class="w-[5%]">বয়স</th>
+                            </tr>
+                        </thead>
+                        <tbody id="heir-table-body">
+                            <!-- Dynamic Table Rows -->
+                        </tbody>
+                    </table>
+
+                    <!-- Right-aligned Total Count under table -->
+                    <div class="text-right text-[11px] font-bold mt-1 pr-1">
+                        উত্তরাধিকারীর সংখ্যা <span id="total-heir-count-text" class="bengali-num">১০</span> জন
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Blessing & Signatures Section -->
+            <div class="pb-4">
+                <!-- Blessing Line -->
+                <p contenteditable="true" class="text-xs font-semibold mb-12 text-left pl-2">
+                    আমি মৃতের বিদেহী আত্মার মাগফেরাত এবং উত্তরাধিকারীগণের মঙ্গল কামনা করি।
+                </p>
+
+                <!-- Signatures Row (NO Underlines as requested) -->
+                <div class="grid grid-cols-5 text-center text-xs font-bold items-end">
+                    <!-- Column 1 -->
+                    <div>
+                        <div class="py-0.5">তদন্তকারীঃ</div>
+                    </div>
+
+                    <!-- Column 2 -->
+                    <div>
+                        <div contenteditable="true" class="py-0.5">আলী হোসেন</div>
+                    </div>
+
+                    <!-- Column 3 -->
+                    <div>
+                        <div class="py-0.5">আবেদনকারীঃ</div>
+                    </div>
+
+                    <!-- Column 4 -->
+                    <div>
+                        <div contenteditable="true" class="py-0.5">রায়হান</div>
+                    </div>
+
+                    <!-- Column 5 -->
+                    <div>
+                        <div class="py-0.5 flex justify-center items-center gap-0.5">
+                            <span>পিং:</span>
+                            <span contenteditable="true" class="font-normal">মৃত আব্দুল রহমান</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Application JavaScript Logic -->
+    <script>
+        const bengaliDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        
+        function toBengaliNum(num) {
+            return num.toString().split('').map(d => bengaliDigits[d] || d).join('');
+        }
+
+        // Render Certificate Number as individual boxes
+        function renderCertificateNumberBoxes(numString) {
+            const container = document.getElementById('cert-number-boxes');
+            container.innerHTML = '';
+            
+            const digits = numString.replace(/[^০-৯0-9]/g, '');
+            for (let char of digits) {
+                const box = document.createElement('span');
+                box.className = 'cert-digit-box bengali-num';
+                box.setAttribute('contenteditable', 'true');
+                box.innerText = char;
+                container.appendChild(box);
+            }
+        }
+
+        // Initial Data matching original user image 100%
+        let heirsData = [
+            { name: "আঃ রাজ্জাক", relation: "স্বামী", age: "" },
+            { name: "শাহনাজ", relation: "কন্যা", age: "" },
+            { name: "শিলুফা", relation: "কন্যা", age: "" },
+            { name: "শাহিনা বেগম", relation: "কন্যা", age: "" },
+            { name: "হাফেজা বেগম", relation: "কন্যা", age: "" },
+            { name: "আলিমু", relation: "পুত্র", age: "" },
+            { name: "মুক্তার হোসেন", relation: "পুত্র", age: "" },
+            { name: "মতিউর রহমান", relation: "পুত্র", age: "" },
+            { name: "ফাতেমা জোহরা", relation: "পুত্র", age: "" },
+            { name: "রায়হান", relation: "পুত্র", age: "" }
+        ];
+
+        // Render Table into 2 columns (1-10 on Left, 11-20 on Right)
+        function renderTable() {
+            const tbody = document.getElementById('heir-table-body');
+            tbody.innerHTML = '';
+
+            const totalRows = 10;
+
+            for (let i = 0; i < totalRows; i++) {
+                const tr = document.createElement('tr');
+                
+                const leftItem = heirsData[i] || { name: '', relation: '', age: '' };
+                const leftSerial = toBengaliNum(i + 1);
+
+                const rightIndex = i + 10;
+                const rightItem = heirsData[rightIndex] || null;
+                const rightSerial = toBengaliNum(rightIndex + 1);
+
+                tr.innerHTML = `
+                    <td class="bengali-num font-semibold">${leftSerial}</td>
+                    <td contenteditable="true" onblur="updateHeirData(${i}, 'name', this.innerText)" class="text-left px-1 font-medium">${leftItem.name}</td>
+                    <td contenteditable="true" onblur="updateHeirData(${i}, 'relation', this.innerText)">${leftItem.relation}</td>
+                    <td contenteditable="true" onblur="updateHeirData(${i}, 'age', this.innerText)" class="bengali-num">${leftItem.age}</td>
+                    
+                    <td class="bengali-num font-semibold">${rightSerial}</td>
+                    <td contenteditable="true" onblur="updateHeirData(${rightIndex}, 'name', this.innerText)" class="text-left px-1 font-medium">${rightItem ? rightItem.name : ''}</td>
+                    <td contenteditable="true" onblur="updateHeirData(${rightIndex}, 'relation', this.innerText)">${rightItem ? rightItem.relation : ''}</td>
+                    <td contenteditable="true" onblur="updateHeirData(${rightIndex}, 'age', this.innerText)" class="bengali-num">${rightItem ? rightItem.age : ''}</td>
+                `;
+
+                tbody.appendChild(tr);
+            }
+
+            const filledCount = heirsData.filter(h => h && h.name && h.name.trim() !== '').length;
+            document.getElementById('total-heir-count-text').innerText = toBengaliNum(filledCount || 10);
+        }
+
+        function updateHeirData(index, field, value) {
+            if (!heirsData[index]) {
+                if (!value.trim()) return;
+                heirsData[index] = { name: '', relation: '', age: '' };
+            }
+            heirsData[index][field] = value.trim();
+            const filledCount = heirsData.filter(h => h && h.name && h.name.trim() !== '').length;
+            document.getElementById('total-heir-count-text').innerText = toBengaliNum(filledCount);
+        }
+
+        // Random 17-Digit Certificate Generator
+        function generateRandomCertificateNo() {
+            let result = '';
+            for (let i = 0; i < 17; i++) {
+                result += Math.floor(Math.random() * 10);
+            }
+            renderCertificateNumberBoxes(toBengaliNum(result));
+        }
+
+        window.onload = function() {
+            renderTable();
+            renderCertificateNumberBoxes('২৪০৫৬৮২২৫৭০০৯১৬০৬');
+        };
+    </script>
+</body>
+</html>
