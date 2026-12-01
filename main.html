@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ওয়ারিশ সনদপত্র</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tiro+Bangla&family=SolaimanLipi&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'SolaimanLipi', 'Tiro Bangla', Arial, sans-serif;
+            background-color: #f4f6f8;
+            color: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* বাটনের ওপরে মাঝখানে বড় ফন্টে ফুল লাইন RGB ব্যানার */
+        .top-credit-banner {
+            background: #ffffff;
+            border: 1px solid #d6e0f5;
+            padding: 10px 28px;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            margin-bottom: 14px;
+            text-align: center;
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
+        .rgb-full-line {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 0.6px;
+            white-space: nowrap;
+            display: inline-block;
+            background: linear-gradient(90deg, #ff004c, #ff7b00, #ffd000, #00c853, #0091ea, #aa00ff, #ff004c);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rgbFlow 3.5s linear infinite;
+        }
+
+        @keyframes rgbFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+
+        /* কন্ট্রোল প্যানেল */
+        .controls {
+            background: #ffffff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background-color: #6200ea;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            font-size: 14px;
+            font-family: inherit;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: bold;
+        }
+
+        .btn:hover { background-color: #4b00c2; }
+        .btn-success { background-color: #00875a; }
+        .btn-success:hover { background-color: #006644; }
+        .btn-add { background-color: #0052cc; }
+        .btn-add:hover { background-color: #0747a6; }
+        .btn-remove { background-color: #de350b; }
+        .btn-remove:hover { background-color: #bf2600; }
+        .btn-qr { background-color: #1f2937; }
+        .btn-qr:hover { background-color: #111827; }
+
+        /* মূল সনদপত্র পেজ লেআউট (A4 সাইজ) */
+        .certificate-page {
+            width: 210mm;
+            min-height: 297mm;
+            background: #fff;
+            padding: 10mm 14mm;
+            box-shadow: 0 0 15px rgba(0,0,0,0.15);
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* হেডার সেকশন (লোগো ছাড়া) */
+        .header {
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .header h1 {
+            font-size: 23px;
+            font-weight: bold;
+            color: #1d6fa5;
+            margin-bottom: 2px;
+        }
+
+        .header p {
+            font-size: 13px;
+            line-height: 1.35;
+        }
+
+        /* শিরোনাম */
+        .title-container {
+            text-align: center;
+            margin: 8px 0 10px 0;
+        }
+
+        .title-text {
+            font-size: 18px;
+            font-weight: bold;
+            display: inline-block;
+            border-bottom: 2.5px solid #000;
+            padding-bottom: 1px;
+            line-height: 1.15;
+        }
+
+        /* সনদ নম্বর ও তারিখ বার */
+        .sanad-bar {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        .sanad-bar td {
+            border: 1px solid #999;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 13px;
+            padding: 2px 0;
+        }
+
+        .sanad-label-cell {
+            padding: 0 8px !important;
+            font-weight: bold;
+            white-space: nowrap;
+            background-color: #fafafa;
+        }
+
+        .sanad-digit-cell {
+            width: 21px;
+            height: 23px;
+            font-weight: bold;
+            font-size: 13.5px;
+        }
+
+        .sanad-date-cell {
+            border: none !important;
+            padding-left: 10px !important;
+            font-weight: bold;
+            white-space: nowrap;
+            text-align: left !important;
+        }
+
+        .statement-line {
+            font-size: 13.5px;
+            margin: 6px 0;
+        }
+
+        /* ব্যক্তিগত তথ্যাবলী */
+        .info-table {
+            width: 95%;
+            margin: 6px auto 8px auto;
+            border-collapse: collapse;
+        }
+
+        .info-table td {
+            padding: 2.5px 0;
+            font-size: 13px;
+            vertical-align: top;
+        }
+
+        .info-label {
+            width: 95px;
+            white-space: nowrap;
+        }
+
+        .info-colon {
+            width: 12px;
+            white-space: nowrap;
+        }
+
+        .underline-field {
+            display: inline-block;
+            min-width: 120px;
+            padding: 0 3px;
+            border-bottom: 1px dotted #666;
+            line-height: 1.25;
+        }
+
+        .underline-field.filled {
+            border-bottom: none;
+            min-width: auto;
+        }
+
+        .addr-line {
+            line-height: 1.45;
+        }
+
+        .addr-val {
+            min-width: 65px;
+            padding: 0 3px;
+            display: inline-block;
+            border-bottom: 1px dotted #666;
+            line-height: 1.25;
+        }
+
+        .addr-val.filled {
+            border-bottom: none;
+            min-width: auto;
+        }
+
+        /* ওয়ারিশ তালিকা টেবিল (ছবির মতো এক কলাম ৭ কলাম হেডার) */
+        .warish-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 6px;
+            margin-bottom: 4px;
+        }
+
+        .warish-table th, .warish-table td {
+            border: 1px solid #999;
+            padding: 3px 5px;
+            text-align: center;
+            font-size: 12px;
+            height: 22px;
+        }
+
+        .warish-table th {
+            font-weight: bold;
+            background-color: #f8f9fa;
+        }
+
+        .total-count {
+            text-align: center;
+            font-size: 12.5px;
+            font-weight: bold;
+            margin: 4px 0 10px 0;
+        }
+
+        .notice-text {
+            font-size: 12.5px;
+            line-height: 1.45;
+            margin-bottom: 12px;
+        }
+
+        .applicant-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 14px;
+            padding: 0 4px;
+        }
+
+        /* QR কোড সেকশন (সিল ও সিগনেচার ছাড়া) */
+        .qr-bottom-section {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-top: 10px;
+            padding-top: 6px;
+        }
+
+        .qr-box-wrap {
+            border: 1px solid #bbb;
+            padding: 5px;
+            background: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-instructions {
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .qr-instructions .inst-title {
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+
+        /* সম্পাদনা ক্ষেত্র */
+        [contenteditable="true"] {
+            outline: none;
+            transition: background 0.2s;
+        }
+
+        [contenteditable="true"]:hover {
+            background-color: #fffde7;
+        }
+
+        [contenteditable="true"]:focus {
+            background-color: #fff9c4;
+        }
+
+        /* যাচাই ভিউ মোড (QR স্ক্যান করে খুললে শুধু সনদ ভিউ দেখাবে) */
+        body.verify-mode .top-credit-banner,
+        body.verify-mode .controls {
+            display: none !important;
+        }
+
+        /* প্রিন্ট ও PDF মিডিয়া কোয়েরি */
+        @media print {
+            @page {
+                size: A4;
+                margin: 10mm 12mm;
+            }
+            body {
+                background: #fff !important;
+                padding: 0 !important;
+            }
+            .top-credit-banner, .controls {
+                display: none !important;
+                visibility: hidden !important;
+            }
+            .certificate-page {
+                box-shadow: none !important;
+                width: 100% !important;
+                min-height: auto !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            [contenteditable="true"]:hover, [contenteditable="true"]:focus {
+                background: transparent !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- বাটনের ওপরে মাঝখানে বড় ফন্টে ফুল লাইন RGB ব্যানার -->
+    <div class="top-credit-banner">
+        <span class="rgb-full-line">Developed By Rafi</span>
+    </div>
+
+    <!-- কন্ট্রোল প্যানেল -->
+    <div class="controls">
+        <button class="btn" onclick="generateRandomSanad()">র্যান্ডম নম্বর তৈরি করুন</button>
+        <button class="btn btn-add" onclick="addWarishRow()">+ ওয়ারিশ রো যোগ করুন</button>
+        <button class="btn btn-remove" onclick="removeWarishRow()">- ওয়ারিশ রো কমান</button>
+        <button class="btn btn-qr" onclick="updateQRCode()">QR কোড আপডেট করুন</button>
+        <button class="btn btn-success" onclick="downloadWithLiveDate()">A4 প্রিন্ট / PDF ডাউনলোড</button>
+    </div>
+
+    <!-- মূল ওয়ারিশ সনদপত্র (A4 পেজ) -->
+    <div class="certificate-page" id="certificatePage">
+        <!-- হেডার (লোগো ছাড়া) -->
+        <div class="header">
+            <h1 contenteditable="true" id="upName">চান্দহর ইউনিয়ন পরিষদ</h1>
+            <p contenteditable="true" id="upLocation">মানিকগঞ্জ, সিঙ্গাইর, মানিকগঞ্জ</p>
+            <p contenteditable="true" id="upContact">মোবাইলঃ ০১৭১৭১৫২৪১৭৫৮</p>
+            <p contenteditable="true" id="upEmail">ই-মেইলঃ chandharup1960@gmail.com</p>
+            <p contenteditable="true" id="upWeb">ওয়েব সাইট: https://manikganj.digitalunionsoft.com/</p>
+        </div>
+
+        <!-- টাইটেল -->
+        <div class="title-container">
+            <span class="title-text" contenteditable="true" id="docTitle">ওয়ারিশ সনদপত্র</span>
+        </div>
+
+        <!-- সনদ নম্বর ও তারিখ -->
+        <table class="sanad-bar">
+            <tr id="sanadRow">
+                <td class="sanad-label-cell">সনদ নং</td>
+                <!-- ১৭ টি ডিজিট ডাইনামিকভাবে বসবে -->
+                <td class="sanad-date-cell">তারিখ: <span contenteditable="true" id="sanadDate">১৫-০২-২০২৪</span></td>
+            </tr>
+        </table>
+
+        <!-- প্রারম্ভিক বক্তব্য -->
+        <div class="statement-line" contenteditable="true">
+            এই মর্মে প্রত্যয়ন পত্র প্রদান করা যাইতেছে যে,
+        </div>
+
+        <!-- ব্যক্তিগত তথ্যাবলী -->
+        <table class="info-table">
+            <tr>
+                <td class="info-label">নাম</td>
+                <td class="info-colon">:</td>
+                <td colspan="3"><span class="underline-field auto-underline" style="min-width: 220px;" contenteditable="true" id="personName"></span></td>
+            </tr>
+            <tr>
+                <td class="info-label">স্বামীর নাম</td>
+                <td class="info-colon">:</td>
+                <td><span class="underline-field auto-underline" contenteditable="true" id="husbandName"></span></td>
+                <td class="info-label" style="padding-left: 20px;">পিতার নাম</td>
+                <td class="info-colon">:</td>
+                <td><span class="underline-field auto-underline" contenteditable="true" id="fatherName"></span></td>
+            </tr>
+            <tr>
+                <td class="info-label">মাতার নাম</td>
+                <td class="info-colon">:</td>
+                <td colspan="3"><span class="underline-field auto-underline" contenteditable="true" id="motherName"></span></td>
+            </tr>
+            <tr>
+                <td class="info-label">স্থায়ী ঠিকানা</td>
+                <td class="info-colon">:</td>
+                <td colspan="3">
+                    <div class="addr-line">
+                        গ্রাম/মহল্লা: <span class="addr-val auto-underline" contenteditable="true" id="permVillage"></span>,
+                        ওয়ার্ড নং: <span class="addr-val auto-underline" style="min-width: 35px;" contenteditable="true" id="permWard"></span>,<br>
+                        পোস্ট অফিস: <span class="addr-val auto-underline" contenteditable="true" id="permPost"></span>,
+                        উপজেলা: <span class="addr-val auto-underline" contenteditable="true" id="permUpazila"></span>,
+                        জেলা: <span class="addr-val auto-underline" contenteditable="true" id="permDistrict"></span>।
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="info-label">বর্তমান ঠিকানা</td>
+                <td class="info-colon">:</td>
+                <td colspan="3">
+                    <div class="addr-line">
+                        গ্রাম/মহল্লা: <span class="addr-val auto-underline" contenteditable="true" id="currVillage"></span>,
+                        ওয়ার্ড নং: <span class="addr-val auto-underline" style="min-width: 35px;" contenteditable="true" id="currWard"></span>,<br>
+                        পোস্ট অফিস: <span class="addr-val auto-underline" contenteditable="true" id="currPost"></span>,
+                        উপজেলা: <span class="addr-val auto-underline" contenteditable="true" id="currUpazila"></span>,
+                        জেলা: <span class="addr-val auto-underline" contenteditable="true" id="currDistrict"></span>।
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+        <div class="statement-line" contenteditable="true">
+            অত্র ইউনিয়নের স্থায়ী অধিবাসী ছিলেন। মৃত্যুকালীন তিনি নিম্নলিখিত ওয়ারিশগণকে রাখিয়া মৃত্যু বরণ করেন।
+        </div>
+
+        <!-- ওয়ারিশ তালিকা (ছবির ফরম্যাটে) -->
+        <table class="warish-table">
+            <thead>
+                <tr>
+                    <th style="width: 8%;">ক্রমিক<br>নং</th>
+                    <th style="width: 24%;">নাম</th>
+                    <th style="width: 12%;">সম্পর্ক</th>
+                    <th style="width: 14%;">বয়স/জন্ম তারিখ</th>
+                    <th style="width: 20%;">জাতীয় পরিচয়পত্র/জন্ম নিবন্ধন নং</th>
+                    <th style="width: 11%;">বৈবাহিক অবস্থা</th>
+                    <th style="width: 11%;">জীবিত/মৃত</th>
+                </tr>
+            </thead>
+            <tbody id="warishTbody">
+                <!-- ডায়নামিক রো জেনারেট হবে -->
+            </tbody>
+        </table>
+
+        <div class="total-count">
+            উত্তরাধিকারীর সংখ্যা <span id="totalWarishCount">০</span> জন
+        </div>
+
+        <!-- প্রত্যয়ন বক্তব্য -->
+        <div class="notice-text" contenteditable="true">
+            অত্র ইউনিয়নের ওয়ার্ড সদস্য জনাব "<span id="memberRef" contenteditable="true"></span>" এর প্রদত্ত তথ্যের ভিত্তিতে এই সনদ প্রদান করা হলো। এখানে উল্লেখ্য যে, আবেদন পত্রে আবেদনকারী কর্তৃক ওয়ারিশান সংক্রান্ত কোন তথ্য ভুল প্রদান করা হলে ওয়ারিশ সনদটি বাতিল বলে গণ্য হবে।
+        </div>
+
+        <!-- আবেদনকারী ও পিতা/স্বামী -->
+        <div class="applicant-row">
+            <div>আবেদনকারী: <span class="underline-field auto-underline" contenteditable="true" id="applicantName"></span></div>
+            <div>পিতা/স্বামী: <span class="underline-field auto-underline" contenteditable="true" id="guardianName"></span></div>
+        </div>
+
+        <!-- নিচে শুধু QR কোড ও নির্দেশাবলী (সিল ও সিগনেচার বাদ) -->
+        <div class="qr-bottom-section">
+            <div class="qr-box-wrap" id="qrcodeContainer"></div>
+            <div class="qr-instructions">
+                <div class="inst-title">নির্দেশাবলীঃ</div>
+                <div>১) সার্টিফিকেট টি ১৭ ডিজিটের সনদ নাম্বার দিয়ে ওয়েবসাইট থেকে যাচাই করুন অথবা QR code টি Scan করুন</div>
+                <div>২) যে কোন ধরনের তথ্য নেয়ার জন্য ফোন করুন অথবা ইমেইল করুন।</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        let warishRows = [];
+        let rowCount = 10; // শুরুতে ১০টি রো
+        let qrInstance = null;
+
+        function toBanglaDigit(numStr) {
+            return numStr.toString().split('').map(ch => {
+                return (ch >= '0' && ch <= '9') ? banglaDigits[parseInt(ch)] : ch;
+            }).join('');
+        }
+
+        function syncUnderlineFields() {
+            document.querySelectorAll('.auto-underline').forEach(el => {
+                if (el.innerText.trim() !== '') {
+                    el.classList.add('filled');
+                } else {
+                    el.classList.remove('filled');
+                }
+            });
+        }
+
+        function getBanglaLiveDate() {
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = String(now.getFullYear());
+            return `${toBanglaDigit(day)}-${toBanglaDigit(month)}-${toBanglaDigit(year)}`;
+        }
+
+        function downloadWithLiveDate() {
+            document.getElementById('sanadDate').innerText = getBanglaLiveDate();
+            updateQRCode();
+            window.print();
+        }
+
+        function generateRandomSanad() {
+            let digits = [];
+            for (let i = 0; i < 17; i++) {
+                digits.push(banglaDigits[Math.floor(Math.random() * 10)]);
+            }
+            renderSanadBox(digits);
+            updateQRCode();
+        }
+
+        function getSanadDigits() {
+            const cells = document.querySelectorAll('#sanadRow .sanad-digit-cell');
+            return Array.from(cells).map(c => c.innerText.trim()).join('');
+        }
+
+        function renderSanadBox(digitsArray) {
+            const sanadRow = document.getElementById('sanadRow');
+            sanadRow.querySelectorAll('.sanad-digit-cell').forEach(cell => cell.remove());
+            const dateCell = sanadRow.querySelector('.sanad-date-cell');
+
+            digitsArray.slice(0, 17).forEach(digit => {
+                const td = document.createElement('td');
+                td.className = 'sanad-digit-cell';
+                td.contentEditable = "true";
+                td.innerText = digit;
+                td.addEventListener('input', updateQRCode);
+                sanadRow.insertBefore(td, dateCell);
+            });
+        }
+
+        function recalculateWarish() {
+            const tbody = document.getElementById('warishTbody');
+            let activeCount = 0;
+            let serial = 1;
+
+            tbody.querySelectorAll('tr').forEach((tr, idx) => {
+                const nameCell = tr.querySelector('.w-name');
+                const serialCell = tr.querySelector('.w-serial');
+                const hasName = nameCell && nameCell.innerText.trim() !== '';
+
+                if (hasName) {
+                    serialCell.innerText = toBanglaDigit(serial++);
+                    activeCount++;
+                } else {
+                    serialCell.innerText = '';
+                }
+            });
+
+            document.getElementById('totalWarishCount').innerText = toBanglaDigit(activeCount);
+        }
+
+        function renderWarishTable() {
+            const tbody = document.getElementById('warishTbody');
+            tbody.innerHTML = '';
+
+            for (let i = 0; i < rowCount; i++) {
+                const item = warishRows[i] || { name: '', rel: '', age: '', nid: '', marital: '', status: '' };
+                const hasName = item.name.trim() !== '';
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="w-serial">${hasName ? toBanglaDigit(i + 1) : ''}</td>
+                    <td class="w-name" contenteditable="true" oninput="onRowChange(${i}, 'name', this.innerText)">${item.name}</td>
+                    <td contenteditable="true" oninput="onRowChange(${i}, 'rel', this.innerText)">${item.rel}</td>
+                    <td contenteditable="true" oninput="onRowChange(${i}, 'age', this.innerText)">${item.age}</td>
+                    <td contenteditable="true" oninput="onRowChange(${i}, 'nid', this.innerText)">${item.nid}</td>
+                    <td contenteditable="true" oninput="onRowChange(${i}, 'marital', this.innerText)">${item.marital}</td>
+                    <td contenteditable="true" oninput="onRowChange(${i}, 'status', this.innerText)">${item.status}</td>
+                `;
+                tbody.appendChild(tr);
+            }
+
+            recalculateWarish();
+        }
+
+        function onRowChange(index, field, val) {
+            while (warishRows.length <= index) {
+                warishRows.push({ name: '', rel: '', age: '', nid: '', marital: '', status: '' });
+            }
+            warishRows[index][field] = val;
+            if (field === 'name') {
+                recalculateWarish();
+            }
+            updateQRCode();
+        }
+
+        function addWarishRow() {
+            rowCount++;
+            renderWarishTable();
+            updateQRCode();
+        }
+
+        function removeWarishRow() {
+            if (rowCount > 1) {
+                rowCount--;
+                renderWarishTable();
+                updateQRCode();
+            }
+        }
+
+        function collectCertificatePayload() {
+            const filledWarish = warishRows.filter(r => r && r.name && r.name.trim() !== '');
+            return {
+                sanad: getSanadDigits(),
+                date: document.getElementById('sanadDate').innerText.trim(),
+                personName: document.getElementById('personName').innerText.trim(),
+                husbandName: document.getElementById('husbandName').innerText.trim(),
+                fatherName: document.getElementById('fatherName').innerText.trim(),
+                motherName: document.getElementById('motherName').innerText.trim(),
+                permVillage: document.getElementById('permVillage').innerText.trim(),
+                permWard: document.getElementById('permWard').innerText.trim(),
+                permPost: document.getElementById('permPost').innerText.trim(),
+                permUpazila: document.getElementById('permUpazila').innerText.trim(),
+                permDistrict: document.getElementById('permDistrict').innerText.trim(),
+                currVillage: document.getElementById('currVillage').innerText.trim(),
+                currWard: document.getElementById('currWard').innerText.trim(),
+                currPost: document.getElementById('currPost').innerText.trim(),
+                currUpazila: document.getElementById('currUpazila').innerText.trim(),
+                currDistrict: document.getElementById('currDistrict').innerText.trim(),
+                memberRef: document.getElementById('memberRef').innerText.trim(),
+                applicantName: document.getElementById('applicantName').innerText.trim(),
+                guardianName: document.getElementById('guardianName').innerText.trim(),
+                warish: filledWarish
+            };
+        }
+
+        function buildVerifyUrl() {
+            const payload = collectCertificatePayload();
+            const jsonStr = JSON.stringify(payload);
+            const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
+            const baseUrl = window.location.href.split('?')[0].split('#')[0];
+            return `${baseUrl}?verify=1&data=${encodeURIComponent(encoded)}`;
+        }
+
+        function updateQRCode() {
+            const container = document.getElementById('qrcodeContainer');
+            container.innerHTML = '';
+            const verifyUrl = buildVerifyUrl();
+            qrInstance = new QRCode(container, {
+                text: verifyUrl,
+                width: 82,
+                height: 82,
+                correctLevel: QRCode.CorrectLevel.M
+            });
+        }
+
+        function applyPayloadToPage(data) {
+            if (!data) return;
+            if (data.sanad) {
+                const chars = data.sanad.split('').slice(0, 17);
+                while (chars.length < 17) chars.push('');
+                renderSanadBox(chars);
+            }
+            if (data.date) document.getElementById('sanadDate').innerText = data.date;
+
+            const fields = [
+                'personName', 'husbandName', 'fatherName', 'motherName',
+                'permVillage', 'permWard', 'permPost', 'permUpazila', 'permDistrict',
+                'currVillage', 'currWard', 'currPost', 'currUpazila', 'currDistrict',
+                'memberRef', 'applicantName', 'guardianName'
+            ];
+            fields.forEach(id => {
+                if (data[id] !== undefined) {
+                    document.getElementById(id).innerText = data[id];
+                }
+            });
+
+            if (Array.isArray(data.warish) && data.warish.length > 0) {
+                warishRows = data.warish;
+                rowCount = Math.max(data.warish.length, 1);
+                renderWarishTable();
+            }
+
+            // যাচাই মোডে সব ঘর রিড-অনলি রাখা
+            document.querySelectorAll('[contenteditable="true"]').forEach(el => {
+                el.setAttribute('contenteditable', 'false');
+            });
+            syncUnderlineFields();
+        }
+
+        window.onload = function() {
+            const params = new URLSearchParams(window.location.search);
+            const isVerify = params.get('verify') === '1';
+            const rawData = params.get('data');
+
+            const initialDigits = ['২', '৪', '০', '৫', '৮', '৮', '২', '২', '৫', '১', '৭', '০', '৯', '১', '৯', '০', '৮'];
+            renderSanadBox(initialDigits);
+            document.getElementById('sanadDate').innerText = getBanglaLiveDate();
+            renderWarishTable();
+
+            if (isVerify && rawData) {
+                try {
+                    document.body.classList.add('verify-mode');
+                    const decoded = decodeURIComponent(escape(atob(decodeURIComponent(rawData))));
+                    const parsed = JSON.parse(decoded);
+                    applyPayloadToPage(parsed);
+                } catch (e) {
+                    console.error('QR data parse error:', e);
+                }
+            }
+
+            document.querySelectorAll('.auto-underline').forEach(el => {
+                el.addEventListener('input', () => {
+                    syncUnderlineFields();
+                    updateQRCode();
+                });
+            });
+
+            document.querySelectorAll('#certificatePage [contenteditable="true"]').forEach(el => {
+                el.addEventListener('input', updateQRCode);
+            });
+
+            syncUnderlineFields();
+            updateQRCode();
+        };
+    </script>
+</body>
+  </html>
