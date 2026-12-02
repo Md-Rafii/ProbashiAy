@@ -40,14 +40,16 @@ button{min-height:40px}
 .wrap{max-width:1020px;margin:14px auto 28px;padding:0 10px 10px}
 /* A4 page sheet (210 x 297 mm): the border frame sits 0.25 inch inside the page edge */
 .page{background:#fff;padding:0.25in;box-shadow:0 10px 35px rgba(0,0,0,.22);width:210mm;max-width:100%;margin:0 auto}
-@media(min-width:700px){.page{min-height:297mm}.cert{min-height:calc(284.3mm - 26px)}}
-/* Triangle border frame: alternating red and black triangles only */
-.frame{
-  background:
-    repeating-linear-gradient(45deg, #d92323 0 13px, #fff 13px 17px, #111111 17px 30px, #fff 30px 34px);
-  padding:10px;border-radius:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact
-}
-.frame2{background:repeating-linear-gradient(-45deg, #d92323 0 13px, #fff 13px 17px, #111111 17px 30px, #fff 30px 34px);padding:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media(min-width:700px){.page{min-height:297mm}.cert{min-height:calc(284.3mm - 30px)}}
+/* Triangle border frame, exactly like the printed original: small triangles
+   sit on the inner frame line and point OUTWARD toward the page edge,
+   alternating red and dark green-black on all four sides. */
+.frame{position:relative;background:#fff;padding:15px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.frame::before{content:"";position:absolute;top:0;left:0;right:0;height:15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='15' viewBox='0 0 44 15'%3E%3Cpath d='M0 15h22L11 0z' fill='%23d42b25'/%3E%3Cpath d='M22 15h22L33 0z' fill='%2326331f'/%3E%3C/svg%3E") repeat-x left top/44px 15px}
+.frame::after{content:"";position:absolute;bottom:0;left:0;right:0;height:15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='15' viewBox='0 0 44 15'%3E%3Cpath d='M0 0h22l-11 15z' fill='%23d42b25'/%3E%3Cpath d='M22 0h22l-11 15z' fill='%2326331f'/%3E%3C/svg%3E") repeat-x left bottom/44px 15px}
+.frame2{position:relative;background:#fff;padding:0 15px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.frame2::before{content:"";position:absolute;left:0;top:0;bottom:0;width:15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='44' viewBox='0 0 15 44'%3E%3Cpath d='M15 0v22L0 11z' fill='%23d42b25'/%3E%3Cpath d='M15 22v22L0 33z' fill='%2326331f'/%3E%3C/svg%3E") repeat-y left top/15px 44px}
+.frame2::after{content:"";position:absolute;right:0;top:0;bottom:0;width:15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='44' viewBox='0 0 15 44'%3E%3Cpath d='M0 0v22l15-11z' fill='%23d42b25'/%3E%3Cpath d='M0 22v22l15-11z' fill='%2326331f'/%3E%3C/svg%3E") repeat-y right top/15px 44px}
 .cert{position:relative;background:#fff;padding:14px 26px 0;overflow:hidden;font-family:"Noto Serif Bengali",serif;display:flex;flex-direction:column;font-weight:700}
 .grow{flex:1 1 auto;min-height:6px}
 .watermark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:720px;max-width:94%;height:auto;opacity:.11;pointer-events:none;z-index:0}
@@ -62,7 +64,7 @@ body.editing .header [contenteditable],body.editing .cert-title [contenteditable
 body.editing .header [contenteditable]:hover,body.editing .cert-title [contenteditable]:hover{box-shadow:none}
 body.editing .header [contenteditable]:focus,body.editing .cert-title [contenteditable]:focus{box-shadow:none;background:transparent;border-bottom:1.5px dashed rgba(37,99,235,.55)}
 .header{display:flex;align-items:flex-start;gap:14px}
-.logo{flex:0 0 152px;width:152px}
+.logo{flex:0 0 152px;width:152px;margin-left:-18px}
 .logo img{width:100%;height:auto;display:block}
 .head-center{flex:1;text-align:center;padding-top:2px}
 .govt{color:#b91c1c;font-size:13.5px;font-weight:700;letter-spacing:.2px}
@@ -120,7 +122,7 @@ td[contenteditable]{display:table-cell}
   .logo-spacer{display:none}
   .cert{padding:18px 14px 0}
   .header{flex-direction:column;align-items:center;gap:8px}
-  .logo{flex-basis:auto;width:140px}
+  .logo{flex-basis:auto;width:140px;margin-left:0}
   .head-center{min-width:0;max-width:100%}
   .contact{overflow-wrap:anywhere;word-break:break-word}
   .union,.sub{overflow-wrap:break-word}
@@ -142,8 +144,8 @@ td[contenteditable]{display:table-cell}
 @media print{
   body{background:#fff}.toolbar,.hint{display:none!important}.wrap{margin:0;padding:0;max-width:none}
   .page{box-shadow:none;padding:0.25in;width:210mm;height:297mm;min-height:0;margin:0;overflow:hidden;display:flex;flex-direction:column}
-  .frame{padding:8px;flex:1;display:flex;flex-direction:column}
-  .frame2{padding:3px;flex:1;display:flex;flex-direction:column}
+  .frame{padding:15px;flex:1;display:flex;flex-direction:column}
+  .frame2{padding:0 15px;flex:1;display:flex;flex-direction:column}
   .cert{padding:10px 20px 0;min-height:0;flex:1}
   .spacer{height:4px}.sig-space{height:20px}.signatures{margin-top:2px}.bottom{margin-top:8px}.grow{min-height:0}
   body.editing [contenteditable]{box-shadow:none;background:transparent}
