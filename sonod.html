@@ -1,777 +1,151 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ওয়ারিশ সনদপত্র যাচাই</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Tiro+Bangla&family=SolaimanLipi&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A4 Decorative Border</title>
+<style>
+  * { box-sizing: border-box; }
+  @page { size: A4 portrait; margin: 0; }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  body {
+    margin: 0;
+    padding: 20px;
+    background: #e9e9e9;
+    font-family: "Noto Serif Bengali", "SolaimanLipi", serif;
+  }
 
-        body {
-            font-family: 'SolaimanLipi', 'Tiro Bangla', Arial, sans-serif;
-            background-color: #f4f6f8;
-            color: #000;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px;
-        }
+  .toolbar {
+    width: 210mm;
+    max-width: 100%;
+    margin: 0 auto 14px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
 
-        /* বাটনের ওপরে মাঝখানে বড় ফন্টে ফুল লাইন RGB ব্যানার */
-        .top-credit-banner {
-            background: #ffffff;
-            border: 1px solid #d6e0f5;
-            padding: 10px 28px;
-            border-radius: 14px;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-            margin-bottom: 14px;
-            text-align: center;
-            max-width: 100%;
-            overflow-x: auto;
-        }
+  .toolbar button {
+    border: 0;
+    border-radius: 6px;
+    padding: 10px 16px;
+    background: #202020;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+  }
 
-        .rgb-full-line {
-            font-size: 28px;
-            font-weight: bold;
-            letter-spacing: 0.6px;
-            white-space: nowrap;
-            display: inline-block;
-            background: linear-gradient(90deg, #ff004c, #ff7b00, #ffd000, #00c853, #0091ea, #aa00ff, #ff004c);
-            background-size: 300% 100%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            animation: rgbFlow 3.5s linear infinite;
-        }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 2px 18px #0002;
+    --edge: 11mm;
+    --red: #c7191d;
+    --black: #171914;
+  }
 
-        @keyframes rgbFlow {
-            0% {
-                background-position: 0% 50%;
-            }
-            100% {
-                background-position: 300% 50%;
-            }
-        }
+  /* চার পাশের ত্রিভুজ বর্ডার */
+  .edge {
+    position: absolute;
+    z-index: 2;
+    background-repeat: repeat;
+  }
 
-        /* কন্ট্রোল প্যানেল (প্রিন্টে/PDF-এ আসবে না) */
-        .controls {
-            background: #ffffff;
-            padding: 12px 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
-            display: flex;
-            gap: 10px;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
+  /* বাম ও ডান পাশ: লাল-কালো ত্রিভুজ ভেতরের দিকে মুখ করা */
+  .left, .right {
+    top: 0;
+    bottom: 0;
+    width: var(--edge);
+    background-size: 11mm 22mm;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='88' viewBox='0 0 44 88'%3E%3Crect width='44' height='88' fill='white'/%3E%3Cpath d='M44 0 L0 22 L44 44 Z' fill='%23c7191d'/%3E%3Cpath d='M44 44 L0 66 L44 88 Z' fill='%23171914'/%3E%3C/svg%3E");
+  }
+  .left { left: 0; }
+  .right {
+    right: 0;
+    transform: scaleX(-1);
+  }
 
-        .btn {
-            background-color: #6200ea;
-            color: white;
-            border: none;
-            padding: 8px 15px;
-            font-size: 14px;
-            font-family: inherit;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: 0.2s;
-            font-weight: bold;
-        }
+  /* ওপর ও নিচের বর্ডার */
+  .top, .bottom {
+    left: 0;
+    right: 0;
+    height: var(--edge);
+    background-size: 22mm 11mm;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='44' viewBox='0 0 88 44'%3E%3Crect width='88' height='44' fill='white'/%3E%3Cpath d='M0 44 L22 0 L44 44 Z' fill='%23c7191d'/%3E%3Cpath d='M44 44 L66 0 L88 44 Z' fill='%23171914'/%3E%3C/svg%3E");
+  }
+  .top { top: 0; }
+  .bottom {
+    bottom: 0;
+    transform: scaleY(-1);
+  }
 
-        .btn:hover {
-            background-color: #4b00c2;
-        }
+  /* বর্ডারের ভেতরে সরু লাল রেখা */
+  .inner-line {
+    position: absolute;
+    inset: var(--edge);
+    border: 1px solid #d8b6b6;
+    pointer-events: none;
+  }
 
-        .btn-success {
-            background-color: #00875a;
-        }
-        .btn-success:hover {
-            background-color: #006644;
-        }
+  .content {
+    position: absolute;
+    inset: calc(var(--edge) + 7mm);
+    z-index: 1;
+    padding: 8mm;
+    color: #111;
+    text-align: center;
+  }
 
-        .btn-add {
-            background-color: #0052cc;
-        }
-        .btn-add:hover {
-            background-color: #0747a6;
-        }
+  .content h1 {
+    margin: 0 0 8mm;
+    font-size: 25px;
+    font-weight: 700;
+  }
 
-        .btn-remove {
-            background-color: #de350b;
-        }
-        .btn-remove:hover {
-            background-color: #bf2600;
-        }
+  .content p {
+    font-size: 17px;
+    line-height: 2;
+    text-align: justify;
+  }
 
-        /* মূল সনদপত্র পেজ লেআউট (A4 সাইজ) */
-        .certificate-page {
-            width: 210mm;
-            min-height: 297mm;
-            background: #fff;
-            padding: 12mm 15mm;
-            box-shadow: 0 0 15px rgba(0,0,0,0.15);
-            margin: 0 auto;
-            position: relative;
-        }
+  @media print {
+    body { padding: 0; background: white; }
+    .toolbar { display: none; }
+    .page { margin: 0; box-shadow: none; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
 
-        /* হেডার সেকশন */
-        .header {
-            text-align: center;
-            margin-bottom: 5px;
-        }
-
-        .header h1 {
-            font-size: 22px;
-            font-weight: bold;
-            color: #002b80;
-            margin-bottom: 2px;
-        }
-
-        .header p {
-            font-size: 13px;
-            line-height: 1.3;
-        }
-
-        /* শিরোনাম ও আন্ডারলাইন */
-        .title-container {
-            text-align: center;
-            margin: 10px 0 12px 0;
-        }
-
-        .title-text {
-            font-size: 18px;
-            font-weight: bold;
-            display: inline-block;
-            border-bottom: 3px solid #000;
-            padding-bottom: 0px;
-            line-height: 1.1;
-        }
-
-        /* সনদ নম্বর ও তারিখের সিঙ্গল হালকা বক্স স্ট্রাকচার */
-        .sanad-bar {
-            width: 100%;
-            border: 1px solid #ccc;
-            border-collapse: collapse;
-            margin-bottom: 12px;
-        }
-
-        .sanad-bar td {
-            border: 1px solid #ccc;
-            text-align: center;
-            vertical-align: middle;
-            font-size: 13px;
-            padding: 2px 0;
-        }
-
-        .sanad-label-cell {
-            padding: 0 8px !important;
-            font-weight: bold;
-            white-space: nowrap;
-            background-color: #fafafa;
-        }
-
-        .sanad-digit-cell {
-            width: 22px;
-            height: 24px;
-            font-weight: bold;
-            font-size: 14px;
-        }
-
-        .sanad-date-cell {
-            padding: 0 10px !important;
-            font-weight: bold;
-            white-space: nowrap;
-            background-color: #fafafa;
-        }
-
-        .statement-intro {
-            font-size: 13.5px;
-            margin-bottom: 10px;
-            padding-left: 55px;
-        }
-
-        .statement-mid {
-            font-size: 13.5px;
-            margin-top: 8px;
-            margin-bottom: 8px;
-            padding-left: 55px;
-        }
-
-        /* ব্যক্তিগত তথ্যাবলী */
-        .info-table {
-            width: 92%;
-            margin: 0 auto 8px auto;
-            border-collapse: collapse;
-        }
-
-        .info-table td {
-            padding: 3.5px 0;
-            font-size: 13px;
-            vertical-align: top;
-        }
-
-        .name-row-wrap {
-            display: inline-flex;
-            align-items: baseline;
-            gap: 4px;
-        }
-
-        .info-label {
-            font-weight: bold;
-            white-space: nowrap;
-        }
-
-        .info-colon {
-            width: 10px;
-            padding-right: 6px;
-            text-align: left;
-            white-space: nowrap;
-        }
-
-        /* আইডি ও মৃত্যু নিবন্ধন নং লাইন (কোনো আন্ডারলাইন নেই) */
-        .id-death-wrap {
-            display: flex;
-            align-items: baseline;
-            gap: 95px;
-            flex-wrap: wrap;
-        }
-
-        .id-death-item {
-            display: inline-flex;
-            align-items: baseline;
-            gap: 4px;
-        }
-
-        .plain-field {
-            display: inline-block;
-            min-width: 85px;
-            padding: 0 3px;
-            line-height: 1.25;
-            border-bottom: none;
-        }
-
-        /* পিতা, মাতা, স্বামী এক লাইনে ও কাছাকাছি কোলন */
-        .pm-row-wrap {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-
-        .pm-item {
-            display: inline-flex;
-            align-items: baseline;
-            gap: 4px;
-        }
-
-        /* খালি থাকলে আন্ডারলাইন দেখানো, লিখলে আন্ডারলাইন কেটে দেওয়া */
-        .underline-field {
-            display: inline-block;
-            min-width: 95px;
-            padding: 0 3px;
-            border-bottom: 1px dotted #555;
-            line-height: 1.25;
-        }
-
-        .underline-field.filled {
-            border-bottom: none;
-            min-width: auto;
-        }
-
-        /* ঠিকানা ফিল্ডের স্টাইলিং: 'গ্রাম/মহল্লা:' এর সাথে বরাবর এবং উপজেলা-জেলা নিচের লাইনে */
-        .address-row-wrap {
-            display: flex;
-            align-items: baseline;
-            gap: 14px;
-        }
-
-        .address-title-label {
-            font-weight: bold;
-            white-space: nowrap;
-            min-width: 82px;
-        }
-
-        .address-colon {
-            white-space: nowrap;
-        }
-
-        .address-block {
-            line-height: 1.55;
-            font-size: 13px;
-            flex: 1;
-        }
-
-        .addr-fixed {
-            font-weight: normal;
-            white-space: nowrap;
-        }
-
-        .addr-val {
-            min-width: 44px;
-            padding: 0 3px;
-            display: inline-block;
-            border-bottom: 1px dotted #555;
-            line-height: 1.25;
-        }
-
-        .addr-val.filled {
-            border-bottom: none;
-            min-width: auto;
-        }
-
-        /* ওয়ারিশ তালিকা টেবিল */
-        .warish-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 5px;
-            margin-bottom: 10px;
-        }
-
-        .warish-table th, .warish-table td {
-            border: 1px solid #ccc;
-            padding: 3px 5px;
-            text-align: center;
-            font-size: 12px;
-            height: 24px;
-        }
-
-        .warish-table th {
-            font-weight: bold;
-            background-color: #fcfcfc;
-        }
-
-        .total-count {
-            text-align: right;
-            font-size: 12.5px;
-            font-weight: bold;
-            margin-top: -5px;
-            margin-bottom: 10px;
-            padding-right: 10px;
-        }
-
-        .declaration {
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 12px;
-            padding-left: 20px;
-        }
-
-        /* সিগনেচার সেকশন: লেবেল ফিক্সড ও লেখার ঘরে আন্ডারলাইন */
-        .signature-section {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            font-size: 13px;
-            padding: 0 10px;
-            margin-top: 12px;
-        }
-
-        .sig-box {
-            text-align: center;
-        }
-
-        .sig-label {
-            font-weight: bold;
-        }
-
-        .sig-name {
-            font-weight: normal;
-            display: inline-block;
-            min-width: 90px;
-            padding: 0 4px;
-            border-bottom: 1px dotted #555;
-            line-height: 1.25;
-        }
-
-        .sig-name.filled {
-            border-bottom: none;
-            min-width: auto;
-        }
-
-        /* সম্পাদনা ক্ষেত্র ইডিটেবল করার স্টাইল */
-        [contenteditable="true"] {
-            outline: none;
-            transition: background 0.2s;
-        }
-
-        [contenteditable="true"]:hover {
-            background-color: #fffde7;
-        }
-
-        [contenteditable="true"]:focus {
-            background-color: #fff9c4;
-        }
-
-        /* প্রিন্ট ও PDF মিডিয়া কোয়েরি */
-        @media print {
-            @page {
-                size: A4;
-                margin: 10mm 12mm;
-            }
-            body {
-                background: #fff !important;
-                padding: 0 !important;
-            }
-            .top-credit-banner, .controls {
-                display: none !important;
-                visibility: hidden !important;
-            }
-            .certificate-page {
-                box-shadow: none !important;
-                width: 100% !important;
-                min-height: auto !important;
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-            [contenteditable="true"]:hover, [contenteditable="true"]:focus {
-                background: transparent !important;
-            }
-        }
-    </style>
+  @media screen and (max-width: 700px) {
+    body { padding: 8px; }
+    .page {
+      transform-origin: top left;
+      /* ছোট স্ক্রিনে পেজের প্রস্থ অনুযায়ী স্কেল */
+      width: 210mm;
+      margin-bottom: calc((297mm * (100vw / 210mm)) - 297mm);
+      transform: scale(calc((100vw - 16px) / 210mm));
+    }
+  }
+</style>
 </head>
 <body>
+  <div class="toolbar">
+    <button onclick="window.print()">প্রিন্ট / PDF ডাউনলোড</button>
+  </div>
 
-    <!-- বাটনের ওপরে মাঝখানে বড় ফন্টে ফুল লাইন RGB ব্যানার (শুধুমাত্র স্ক্রিনে দেখাবে, PDF/প্রিন্টে আসবে না) -->
-    <div class="top-credit-banner">
-        <span class="rgb-full-line">Developed By Rafi</span>
-    </div>
+  <main class="page">
+    <div class="edge left"></div>
+    <div class="edge right"></div>
+    <div class="edge top"></div>
+    <div class="edge bottom"></div>
+    <div class="inner-line"></div>
 
-    <!-- প্রিন্ট ও কন্ট্রোল বাটন -->
-    <div class="controls">
-        <button class="btn" onclick="generateRandomSanad()">র্যান্ডম নম্বর তৈরি করুন</button>
-        <button class="btn btn-add" onclick="addWarishRow()">+ ওয়ারিশ রো যোগ করুন</button>
-        <button class="btn btn-remove" onclick="removeWarishRow()">- ওয়ারিশ রো কমান</button>
-        <button class="btn btn-success" onclick="downloadWithLiveDate()">A4 প্রিন্ট / PDF ডাউনলোড</button>
-    </div>
-
-    <!-- মূল ওয়ারিশ সনদপত্র (A4 পেজ) -->
-    <div class="certificate-page">
-        <!-- হেডার -->
-        <div class="header">
-            <h1 contenteditable="true">চান্দহর ইউনিয়ন পরিষদ</h1>
-            <p contenteditable="true">সিঙ্গাইর, মানিকগঞ্জ।</p>
-            <p contenteditable="true">মোবাইলঃ ০১৭১৭-০১১৮১০, ই-মেইলঃ chandharup1960@gmail.com</p>
-            <p contenteditable="true">ওয়েব সাইট: manikganj.digitalunionsoft.com</p>
-        </div>
-
-        <!-- টাইটেল -->
-        <div class="title-container">
-            <span class="title-text" contenteditable="true">ওয়ারিশ সনদপত্র যাচাই</span>
-        </div>
-
-        <!-- একক হালকা বক্সের ভেতরে সনদ নম্বর ও তারিখ -->
-        <table class="sanad-bar">
-            <tr id="sanadRow">
-                <td class="sanad-label-cell">সনদ নং :</td>
-                <!-- ১৭ টি ডিজিট ডাইনামিকভাবে বসবে -->
-                <td class="sanad-date-cell">তারিখ: <span contenteditable="true" id="sanadDate">১৫-০২-২০২৪</span></td>
-            </tr>
-        </table>
-
-        <!-- প্রারম্ভিক উক্তি -->
-        <div class="statement-intro" contenteditable="true">
-            এই মর্মে প্রত্যয়ন পত্র প্রদান করা যাইতেছে যে,
-        </div>
-
-        <!-- ব্যক্তিগত তথ্যাবলী -->
-        <table class="info-table">
-            <tr>
-                <td>
-                    <div class="name-row-wrap">
-                        <span class="info-label">নাম</span><span>:</span>
-                        <span class="underline-field auto-underline" style="min-width: 180px;" contenteditable="true"></span>
-                    </div>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <div class="pm-row-wrap">
-                        <span class="pm-item">
-                            <span class="info-label">পিতা</span><span>:</span>
-                            <span class="underline-field auto-underline" contenteditable="true"></span>
-                        </span>
-                        <span class="pm-item">
-                            <span class="info-label">মাতা</span><span>:</span>
-                            <span class="underline-field auto-underline" contenteditable="true"></span>
-                        </span>
-                        <span class="pm-item">
-                            <span class="info-label">স্বামী</span><span>:</span>
-                            <span class="underline-field auto-underline" contenteditable="true"></span>
-                        </span>
-                    </div>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <div class="id-death-wrap">
-                        <span class="id-death-item">
-                            <span class="info-label">আইডি</span><span>:</span>
-                            <span class="plain-field" contenteditable="true"></span>
-                        </span>
-                        <span class="id-death-item">
-                            <span class="info-label">মৃত্যু নিবন্ধন নং</span><span>:</span>
-                            <span class="plain-field" contenteditable="true"></span>
-                        </span>
-                    </div>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <div class="address-row-wrap">
-                        <span class="address-title-label">স্থায়ী ঠিকানা</span>
-                        <span class="address-colon">:</span>
-                        <div class="address-block">
-                            <span class="addr-fixed">গ্রাম/মহল্লা:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
-                            <span class="addr-fixed">রোড/ব্লক/সেক্টর:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
-                            <span class="addr-fixed">পোস্ট অফিস:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
-                            <span class="addr-fixed">ওয়ার্ড নং:</span><span class="addr-val auto-underline" contenteditable="true"></span>,<br>
-                            <span class="addr-fixed">উপজেলা:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
-                            <span class="addr-fixed">জেলা:</span><span class="addr-val auto-underline" contenteditable="true"></span>।
-                        </div>
-                    </div>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <div class="address-row-wrap">
-                        <span class="address-title-label">বর্তমান ঠিকানা</span>
-                        <span class="address-colon">:</span>
-                        <div class="address-block">
-                            <span class="addr-fixed">গ্রাম/মহল্লা:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
-                            <span class="addr-fixed">রোড/ব্লক/সেক্টর:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
-                            <span class="addr-fixed">পোস্ট অফিস:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
-                            <span class="addr-fixed">ওয়ার্ড নং:</span><span class="addr-val auto-underline" contenteditable="true"></span>,<br>
-                            <span class="addr-fixed">উপজেলা:</span><span class="addr-val auto-underline" contenteditable="true"></span>,
-                            <span class="addr-fixed">জেলা:</span><span class="addr-val auto-underline" contenteditable="true"></span>।
-                        </div>
-                    </div>
-                </td>
-            </tr>
-        </table>
-
-        <div class="statement-mid" contenteditable="true">
-            অত্র ইউনিয়নের স্থায়ী অধিবাসী ছিলেন। মৃত্যুকালীন তিনি নিম্নলিখিত ওয়ারিশগণকে রাখিয়া মৃত্যু বরণ করেন।
-        </div>
-
-        <!-- ওয়ারিশ তালিকা: ১ এর পাশে ২, নিচে ৩ এর পাশে ৪ (সব ঘর ফাঁকা) -->
-        <table class="warish-table">
-            <thead>
-                <tr>
-                    <th style="width: 6%;">ক্রঃ নং</th>
-                    <th style="width: 25%;">নাম</th>
-                    <th style="width: 12%;">সম্পর্ক</th>
-                    <th style="width: 7%;">বয়স</th>
-                    <th style="width: 6%;">ক্রঃ নং</th>
-                    <th style="width: 25%;">নাম</th>
-                    <th style="width: 12%;">সম্পর্ক</th>
-                    <th style="width: 7%;">বয়স</th>
-                </tr>
-            </thead>
-            <tbody id="warishTbody">
-                <!-- রোগুলো জেনারেট হবে -->
-            </tbody>
-        </table>
-
-        <div class="total-count">
-            উত্তরাধিকারীর সংখ্যা: <span id="totalWarishCount">০</span> জন
-        </div>
-
-        <!-- ডিক্লারেশন লাইন -->
-        <div class="declaration" contenteditable="true">
-            আমি মৃত্যের বিদেহী আত্মার মাগফেরাত এবং ওয়ারিশগণের মঙ্গল কামনা করি।
-        </div>
-
-        <!-- সিগনেচার সেকশন -->
-        <div class="signature-section">
-            <div class="sig-box">
-                <span class="sig-label">তদন্তকারী:</span> <span class="sig-name auto-underline" contenteditable="true"></span>
-            </div>
-            <div class="sig-box">
-                <span class="sig-label">আবেদনকারী:</span> <span class="sig-name auto-underline" contenteditable="true"></span>
-            </div>
-            <div class="sig-box">
-                <span class="sig-label">পিতা:</span> <span class="sig-name auto-underline" contenteditable="true"></span>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-
-        function toBanglaDigit(numStr) {
-            return numStr.toString().split('').map(ch => {
-                return (ch >= '0' && ch <= '9') ? banglaDigits[parseInt(ch)] : ch;
-            }).join('');
-        }
-
-        // খালি থাকলে আন্ডারলাইন রাখা, লিখলে আন্ডারলাইন কেটে দেওয়া
-        function syncUnderlineFields() {
-            document.querySelectorAll('.auto-underline').forEach(el => {
-                if (el.innerText.trim() !== '') {
-                    el.classList.add('filled');
-                } else {
-                    el.classList.remove('filled');
-                }
-            });
-        }
-
-        // বর্তমান লাইভ তারিখ (DD-MM-YYYY বাংলায়)
-        function getBanglaLiveDate() {
-            const now = new Date();
-            const day = String(now.getDate()).padStart(2, '0');
-            const month = String(now.getMonth() + 1).padStart(2, '0');
-            const year = String(now.getFullYear());
-            return `${toBanglaDigit(day)}-${toBanglaDigit(month)}-${toBanglaDigit(year)}`;
-        }
-
-        // ডাউনলোড বা প্রিন্টের সময় লাইভ তারিখ বসিয়ে প্রিন্ট ওপেন করা
-        function downloadWithLiveDate() {
-            const dateEl = document.getElementById('sanadDate');
-            dateEl.innerText = getBanglaLiveDate();
-            window.print();
-        }
-
-        // র্যান্ডম ১৭ ডিজিটের সনদ
-        function generateRandomSanad() {
-            let digits = [];
-            for (let i = 0; i < 17; i++) {
-                let randomDigit = Math.floor(Math.random() * 10);
-                digits.push(banglaDigits[randomDigit]);
-            }
-            renderSanadBox(digits);
-        }
-
-        function renderSanadBox(digitsArray) {
-            const sanadRow = document.getElementById('sanadRow');
-            const existingCells = sanadRow.querySelectorAll('.sanad-digit-cell');
-            existingCells.forEach(cell => cell.remove());
-
-            const dateCell = sanadRow.querySelector('.sanad-date-cell');
-
-            digitsArray.forEach(digit => {
-                let td = document.createElement('td');
-                td.className = 'sanad-digit-cell';
-                td.contentEditable = "true";
-                td.innerText = digit;
-                sanadRow.insertBefore(td, dateCell);
-            });
-        }
-
-        // ওয়ারিশ ডাটা শুরুতে ফাঁকা
-        let warishList = [];
-        let totalRows = 5; // শুরুতে ৫টি রো
-
-        function recalculateSerialsAndCount() {
-            const tbody = document.getElementById('warishTbody');
-            let activeCount = 0;
-
-            tbody.querySelectorAll('tr').forEach((tr) => {
-                const leftIdx = parseInt(tr.dataset.leftIdx);
-                const rightIdx = parseInt(tr.dataset.rightIdx);
-
-                const leftNameCell = tr.querySelector('.left-name');
-                const leftSerialCell = tr.querySelector('.left-serial');
-                const rightNameCell = tr.querySelector('.right-name');
-                const rightSerialCell = tr.querySelector('.right-serial');
-
-                const leftHasName = leftNameCell && leftNameCell.innerText.trim() !== '';
-                const rightHasName = rightNameCell && rightNameCell.innerText.trim() !== '';
-
-                if (leftHasName) {
-                    leftSerialCell.innerText = toBanglaDigit(leftIdx + 1);
-                    activeCount++;
-                } else {
-                    leftSerialCell.innerText = '';
-                }
-
-                if (rightHasName) {
-                    rightSerialCell.innerText = toBanglaDigit(rightIdx + 1);
-                    activeCount++;
-                } else {
-                    rightSerialCell.innerText = '';
-                }
-            });
-
-            document.getElementById('totalWarishCount').innerText = toBanglaDigit(activeCount);
-        }
-
-        function renderWarishTable() {
-            const tbody = document.getElementById('warishTbody');
-            tbody.innerHTML = '';
-
-            for (let r = 0; r < totalRows; r++) {
-                const leftIdx = r * 2;
-                const rightIdx = r * 2 + 1;
-
-                const leftItem = warishList[leftIdx] || { name: '', rel: '', age: '' };
-                const rightItem = warishList[rightIdx] || { name: '', rel: '', age: '' };
-
-                const leftHasName = leftItem.name.trim() !== '';
-                const rightHasName = rightItem.name.trim() !== '';
-
-                const tr = document.createElement('tr');
-                tr.dataset.leftIdx = leftIdx;
-                tr.dataset.rightIdx = rightIdx;
-
-                tr.innerHTML = `
-                    <td class="left-serial">${leftHasName ? toBanglaDigit(leftIdx + 1) : ''}</td>
-                    <td class="left-name" contenteditable="true" oninput="onWarishInput(${leftIdx}, 'name', this.innerText)">${leftItem.name}</td>
-                    <td contenteditable="true" oninput="onWarishInput(${leftIdx}, 'rel', this.innerText)">${leftItem.rel}</td>
-                    <td contenteditable="true" oninput="onWarishInput(${leftIdx}, 'age', this.innerText)">${leftItem.age}</td>
-
-                    <td class="right-serial">${rightHasName ? toBanglaDigit(rightIdx + 1) : ''}</td>
-                    <td class="right-name" contenteditable="true" oninput="onWarishInput(${rightIdx}, 'name', this.innerText)">${rightItem.name}</td>
-                    <td contenteditable="true" oninput="onWarishInput(${rightIdx}, 'rel', this.innerText)">${rightItem.rel}</td>
-                    <td contenteditable="true" oninput="onWarishInput(${rightIdx}, 'age', this.innerText)">${rightItem.age}</td>
-                `;
-                tbody.appendChild(tr);
-            }
-
-            recalculateSerialsAndCount();
-        }
-
-        function onWarishInput(index, field, value) {
-            while (warishList.length <= index) {
-                warishList.push({ name: '', rel: '', age: '' });
-            }
-            warishList[index][field] = value;
-            if (field === 'name') {
-                recalculateSerialsAndCount();
-            }
-        }
-
-        function addWarishRow() {
-            totalRows++;
-            renderWarishTable();
-        }
-
-        function removeWarishRow() {
-            if (totalRows > 1) {
-                totalRows--;
-                renderWarishTable();
-            }
-        }
-
-        window.onload = function() {
-            const initialDigits = ['২', '৪', '০', '৫', '৮', '৮', '২', '২', '৫', '১', '৭', '০', '৯', '১', '৯', '০', '৮'];
-            renderSanadBox(initialDigits);
-            document.getElementById('sanadDate').innerText = getBanglaLiveDate();
-            renderWarishTable();
-
-            document.querySelectorAll('.auto-underline').forEach(el => {
-                el.addEventListener('input', syncUnderlineFields);
-            });
-            syncUnderlineFields();
-        };
-    </script>
+    <section class="content">
+      <h1>আপনার শিরোনাম</h1>
+      <p>এখানে আপনার লেখা বা সনদের তথ্য লিখুন। এই অংশটি সম্পাদনা করে প্রয়োজন অনুযায়ী ব্যবহার করতে পারবেন।</p>
+    </section>
+  </main>
 </body>
 </html>
