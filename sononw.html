@@ -38,9 +38,9 @@ button{min-height:40px}
 .hint{max-width:980px;margin:10px auto 0;padding:0 14px}
 .hint div{background:#fff8d6;border:1px solid #e5c07b;border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.6}
 .wrap{max-width:1020px;margin:14px auto 28px;padding:0 10px 10px}
-/* A4 page sheet (210 x 297 mm): the border frame sits 0.5 inch inside the page edge */
-.page{background:#fff;padding:0.5in;box-shadow:0 10px 35px rgba(0,0,0,.22);width:210mm;max-width:100%;margin:0 auto}
-@media(min-width:700px){.page{min-height:297mm}.cert{min-height:calc(271.6mm - 26px)}}
+/* A4 page sheet (210 x 297 mm): the border frame sits 0.25 inch inside the page edge */
+.page{background:#fff;padding:0.25in;box-shadow:0 10px 35px rgba(0,0,0,.22);width:210mm;max-width:100%;margin:0 auto}
+@media(min-width:700px){.page{min-height:297mm}.cert{min-height:calc(284.3mm - 26px)}}
 /* Triangle border frame: alternating red and black triangles only */
 .frame{
   background:
@@ -49,7 +49,7 @@ button{min-height:40px}
 }
 .frame2{background:repeating-linear-gradient(-45deg, #d92323 0 13px, #fff 13px 17px, #111111 17px 30px, #fff 30px 34px);padding:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .cert{position:relative;background:#fff;padding:20px 26px 0;overflow:hidden;font-family:"Noto Serif Bengali",serif;display:flex;flex-direction:column}
-.grow{flex:1 1 auto;min-height:30px}
+.grow{flex:1 1 auto;min-height:64px}
 .watermark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:720px;max-width:94%;height:auto;opacity:.11;pointer-events:none;z-index:0}
 .cert>*{position:relative;z-index:1}
 .cert>.watermark{position:absolute;z-index:0}
@@ -62,7 +62,7 @@ body.editing .header [contenteditable],body.editing .cert-title [contenteditable
 body.editing .header [contenteditable]:hover,body.editing .cert-title [contenteditable]:hover{box-shadow:none}
 body.editing .header [contenteditable]:focus,body.editing .cert-title [contenteditable]:focus{box-shadow:none;background:transparent;border-bottom:1.5px dashed rgba(37,99,235,.55)}
 .header{display:flex;align-items:flex-start;gap:14px}
-.logo{flex:0 0 108px;width:108px}
+.logo{flex:0 0 134px;width:134px}
 .logo img{width:100%;height:auto;display:block}
 .head-center{flex:1;text-align:center;padding-top:2px}
 .govt{color:#b91c1c;font-size:13.5px;font-weight:600;letter-spacing:.2px}
@@ -75,7 +75,7 @@ body.editing .header [contenteditable]:focus,body.editing .cert-title [contented
 .sanad-row{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
 .sanad-boxes{display:flex;align-items:stretch;border:1.5px solid #111;flex:0 1 auto}
 .sanad-label{padding:1px 7px;font-weight:700;border-right:1.5px solid #111;white-space:nowrap;font-size:14px;display:flex;align-items:center}
-.digit{flex:0 0 21px;width:21px;text-align:center;border-right:1px solid #111;padding:1px 0;font-weight:700;font-size:14px;line-height:1.25}
+.digit{flex:0 0 21px;width:21px;text-align:center;border-right:1px solid #111;padding:0;font-weight:700;font-size:14px;line-height:1.25;display:flex;align-items:center;justify-content:center}
 .digit:last-child{border-right:0}
 .date{font-weight:700;font-size:14px;white-space:nowrap;margin-left:0}
 .intro{margin:5px 0 5px 28px;font-size:14.5px}
@@ -98,9 +98,9 @@ td[contenteditable]{display:table-cell}
 .applicant{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;margin:8px 0 4px}
 .signatures{display:flex;justify-content:space-between;gap:24px;padding:0 26px;margin-top:6px}
 .sig{flex:0 0 215px;text-align:center}
-.sig-space{height:46px;border-bottom:1.5px solid #111}
+.sig-space{height:46px}
 .sig-label{font-weight:700;font-size:15px;margin-top:5px;text-decoration:underline;text-underline-offset:4px}
-.bottom{display:flex;gap:0;margin-top:14px;align-items:stretch}
+.bottom{display:flex;gap:0;margin-top:30px;align-items:stretch}
 /* QR box: border only on top and right, like the original. Its right border
    ends at the footer line, which then runs straight to the right edge. */
 .qr-box{flex:0 0 134px;border-top:1.5px solid #111;border-right:1.5px solid #111;padding:8px;text-align:center;background:transparent;display:flex;flex-direction:column;justify-content:center}
@@ -110,14 +110,14 @@ td[contenteditable]{display:table-cell}
 .notes b{font-size:13.5px}
 /* Footer line runs only from the QR box's right edge to the page's right
    edge — no line under the QR code itself, like the original paper. */
-.footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:0;padding:8px 2px 12px;font-family:"Hind Siliguri",sans-serif;font-size:12.5px;background:linear-gradient(#111,#111) no-repeat top right;background-size:calc(100% - 134px) 1.5px}
+.footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:0;padding:8px 2px 12px;font-family:"Hind Siliguri",sans-serif;font-size:10.5px;line-height:1.35;background:linear-gradient(#111,#111) no-repeat top right;background-size:calc(100% - 134px) 1.5px}
 .spacer{height:18px}
 @media(max-width:640px){
   .page{padding:16px}
   .logo-spacer{display:none}
   .cert{padding:18px 14px 0}
   .header{flex-direction:column;align-items:center;gap:8px}
-  .logo{flex-basis:auto;width:110px}
+  .logo{flex-basis:auto;width:126px}
   .head-center{min-width:0;max-width:100%}
   .contact{overflow-wrap:anywhere;word-break:break-word}
   .union,.sub{overflow-wrap:break-word}
@@ -138,7 +138,7 @@ td[contenteditable]{display:table-cell}
 }
 @media print{
   body{background:#fff}.toolbar,.hint{display:none!important}.wrap{margin:0;padding:0;max-width:none}
-  .page{box-shadow:none;padding:0.5in;width:210mm;height:297mm;min-height:0;margin:0;overflow:hidden;display:flex;flex-direction:column}
+  .page{box-shadow:none;padding:0.25in;width:210mm;height:297mm;min-height:0;margin:0;overflow:hidden;display:flex;flex-direction:column}
   .frame{padding:8px;flex:1;display:flex;flex-direction:column}
   .frame2{padding:3px;flex:1;display:flex;flex-direction:column}
   .cert{padding:14px 20px 0;min-height:0;flex:1}
@@ -177,7 +177,7 @@ td[contenteditable]{display:table-cell}
         <span class="web-line"><span>ওয়েব সাইট : </span><span data-field="website" contenteditable="true">https://manikganj.digitalunionsoft.com/</span></span>
       </div>
     </div>
-    <div style="flex:0 0 108px" class="logo-spacer"></div>
+    <div style="flex:0 0 134px" class="logo-spacer"></div>
   </header>
 
   <div class="cert-title"><span contenteditable="true">ওয়ারিশ সনদপত্র</span></div>
