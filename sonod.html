@@ -54,10 +54,15 @@ button{min-height:40px}
 .frame2::after{content:"";position:absolute;right:0;top:0;bottom:0;width:15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='44' viewBox='0 0 15 44'%3E%3Cpath d='M0 0v22l15-11z' fill='%23d42b25'/%3E%3Cpath d='M0 22v22l15-11z' fill='%2326331f'/%3E%3C/svg%3E") repeat-y right top/15px 44px}
 .cert{position:relative;background:transparent;padding:14px 18px 0;overflow:hidden;font-family:"Noto Serif Bengali",serif;display:flex;flex-direction:column;font-weight:700}
 .grow{flex:1 1 auto;min-height:6px}
-/* Watermark is a child of .page, so it sits at the exact centre of the A4 sheet */
-.watermark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:860px;height:auto;opacity:.11;pointer-events:none;z-index:0}
+/* Watermark is a child of .page, so it sits at the exact centre of the A4
+   sheet. The emblem inside logo.png sits 19px left of the image centre
+   (of 451px = 4.2% of its width), so the translate is -45.8% instead of
+   -50%: that puts the EMBLEM itself, not the image box, dead centre. */
+.watermark{position:absolute;left:50%;top:50%;transform:translate(-45.8%,-50%);width:960px;height:auto;opacity:.11;pointer-events:none;z-index:0}
 .cert>*{position:relative;z-index:1}
-[contenteditable]{outline:none;border-radius:3px;min-width:12px;display:inline-block}
+/* No border-radius anywhere on the certificate: every box line stays
+   perfectly straight/square, in edit mode and in print. */
+[contenteditable]{outline:none;border-radius:0;min-width:12px;display:inline-block}
 body.editing [contenteditable]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);background:transparent;padding:0 2px;cursor:text}
 body.editing [contenteditable]:hover{box-shadow:inset 0 0 0 1px rgba(0,0,0,.45)}
 body.editing [contenteditable]:focus{box-shadow:inset 0 0 0 2px #2563eb;background:transparent}
@@ -78,8 +83,11 @@ body.editing .header [contenteditable]:focus,body.editing .cert-title [contented
 .cert-title span{font-size:23.5px;font-weight:800;text-decoration:underline;text-underline-offset:5px}
 .sanad-row{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
 .sanad-boxes{display:flex;align-items:stretch;border:1.5px solid #111;flex:0 1 auto}
-.sanad-label{padding:0 9px;font-weight:700;border-right:1.5px solid #111;white-space:nowrap;font-size:14px;line-height:1.1;display:flex;align-items:center}
-.digit{flex:0 0 24px;width:24px;text-align:center;border-right:1px solid #111;padding:0;font-weight:700;font-size:14px;line-height:1.05;display:flex;align-items:center;justify-content:center}
+.sanad-label{padding:4px 9px 2px;font-weight:700;border-right:1.5px solid #111;white-space:nowrap;font-size:14px;line-height:1.3;display:flex;align-items:center}
+.digit{flex:0 0 24px;width:24px;text-align:center;border-right:1px solid #111;padding:4px 0 2px;font-weight:700;font-size:14px;line-height:1.3;display:flex;align-items:center;justify-content:center}
+/* Edit mode's generic [contenteditable] padding must not flatten the digit
+   boxes (it also leaks into print) — keep the breathing room above. */
+#cert .digit{padding:4px 0 2px}
 .digit:last-child{border-right:0}
 .date{font-weight:700;font-size:14px;white-space:nowrap;margin-left:0}
 .intro{margin:5px 0 5px 28px;font-size:13.5px}
@@ -93,10 +101,16 @@ body.editing .header [contenteditable]:focus,body.editing .cert-title [contented
 .frow.two .fval{flex:1}
 .para{font-size:14px;line-height:1.45;text-align:justify;margin:6px 0}
 .para.indent-r{margin-left:16px}
+/* Closing paragraph after the table: flush with the table box's left edge
+   (no indent) and a little lower — extra space between it and the table. */
+.para.after-table{margin:14px 0 6px}
 .fields + .para{font-size:13px;line-height:1.4}
 .para.center{text-align:center;font-weight:700}
-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.18;margin-top:4px}
-th,td{border:1.5px solid #111;padding:1px 5px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.3;margin-top:4px}
+th,td{border:1.5px solid #111;padding:3px 5px 2px;vertical-align:middle}
+/* Same protection as the digit boxes: cell text (the heirs' names) keeps its
+   vertical room and sits in the middle of the cell, edit mode and print. */
+#cert td{padding:3px 5px 2px}
 /* Headers stay on ONE line at the same font size — the columns are widened
    (see the thead widths) instead of shrinking the header text. */
 th{text-align:center;font-weight:700;background:transparent;white-space:nowrap}
@@ -134,8 +148,8 @@ td[contenteditable]{display:table-cell}
   .union{font-size:24px;white-space:normal}.web-line{white-space:normal}.sub{font-size:15px}.contact{font-size:13px}.govt{font-size:12.5px}
   .cert-title span{font-size:23px}
   .flabel{flex-basis:110px}.fields,.para,.intro{font-size:13px}
-  table{font-size:11.5px} th,td{padding:4px 3px} th{white-space:normal}
-  .watermark{width:460px}
+  table{font-size:11.5px;table-layout:fixed} th,td{padding:4px 3px} #cert td{padding:4px 2px} th{white-space:normal} td{overflow-wrap:break-word}
+  .watermark{width:520px}
   .signatures{padding:0 4px;gap:12px}.sig{flex:1 1 0}.signatures .sig:first-child{margin-left:26px}.sig-space{height:26px}.sig-label{font-size:13.5px}
   .bottom{flex-direction:row}.qr-box{flex-basis:118px}.qr-box #qrcode img,.qr-box #qrcode canvas,.qr-box #qrcode svg{width:96px!important;height:96px!important}.qr-box #qrcode{min-height:96px}
   .footer{background-size:calc(100% - 118px) 1.5px}
@@ -230,7 +244,7 @@ td[contenteditable]{display:table-cell}
     <tfoot><tr class="total-row"><td colspan="7">উত্তরাধিকারীর সংখ্যা &nbsp; <span id="totalHeirs">৮</span> &nbsp; জন</td></tr></tfoot>
   </table>
 
-  <p class="para indent-r">অত্র ইউনিয়নের ওয়ার্ড সদস্য জনাব "<span data-field="wardMember" contenteditable="true">হাবিবুর রহমান</span>" এর প্রদত্ত তথ্যের ভিত্তিতে এই সনদ প্রদান করা হলো। এখানে উল্লেখ্য যে, আবেদন পত্রে আবেদনকারী কর্তৃক ওয়ারিশান সংক্রান্ত কোন তথ্য ভুল প্রদান করা হলে ওয়ারিশ সনদটি বাতিল বলে গণ্য হবে।</p>
+  <p class="para after-table">অত্র ইউনিয়নের ওয়ার্ড সদস্য জনাব "<span data-field="wardMember" contenteditable="true">হাবিবুর রহমান</span>" এর প্রদত্ত তথ্যের ভিত্তিতে এই সনদ প্রদান করা হলো। এখানে উল্লেখ্য যে, আবেদন পত্রে আবেদনকারী কর্তৃক ওয়ারিশান সংক্রান্ত কোন তথ্য ভুল প্রদান করা হলে ওয়ারিশ সনদটি বাতিল বলে গণ্য হবে।</p>
 
   <div class="applicant">
     <div>আবেদনকারীঃ <span data-field="applicant" contenteditable="true">আইনদ্দিন মোল্লা</span></div>
