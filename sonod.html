@@ -175,21 +175,61 @@ $('cropSave').addEventListener('click',()=>{if(state.mode==='combined'&&state.cr
 $('autoFront').onclick=()=>autoCrop('front');$('autoBack').onclick=()=>autoCrop('back');
 async function autoCrop(which){
  const src=state[which];if(!src)return;
- setStatus('Auto Crop চেষ্টা করা হচ্ছে…');
- // OpenCV is loaded on demand. It searches for the largest four-corner card-like contour.
+ setStatus('Auto Crop চলছে…');
  try{
-  if(!window.cv){await loadOpenCV()}
-  const im=await loadImage(src),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
-  canvas.width=im.naturalWidth;canvas.height=im.naturalHeight;ctx.drawImage(im,0,0);
-  let mat=cv.imread(canvas),gray=new cv.Mat(),blur=new cv.Mat(),edges=new cv.Mat(),contours=new cv.MatVector(),hier=new cv.Mat();
-  cv.cvtColor(mat,gray,cv.COLOR_RGBA2GRAY);cv.GaussianBlur(gray,blur,new cv.Size(5,5),0);cv.Canny(blur,edges,50,150);
-  cv.findContours(edges,contours,hier,cv.RETR_LIST,cv.CHAIN_APPROX_SIMPLE);
-  let best=null,bestArea=0;
-  for(let i=0;i<contours.size();i++){let cnt=contours.get(i),peri=cv.arcLength(cnt,true),approx=new cv.Mat();cv.approxPolyDP(cnt,approx,.02*peri,true);let area=Math.abs(cv.contourArea(approx));if(approx.rows===4&&area>bestArea&&area>canvas.width*canvas.height*.015){best=approx;bestArea=area}else approx.delete();cnt.delete()}
-  if(best){let pts=[];for(let i=0;i<4;i++)pts.push({x:best.intAt(i,0),y:best.intAt(i,1)});best.delete();let ordered=orderPoints(pts);const width=1200,height=757;let srcPts=cv.matFromArray(4,1,cv.CV_32FC2,[ordered[0].x,ordered[0].y,ordered[1].x,ordered[1].y,ordered[2].x,ordered[2].y,ordered[3].x,ordered[3].y]);let dstPts=cv.matFromArray(4,1,cv.CV_32FC2,[0,0,width,0,width,height,0,height]);let M=cv.getPerspectiveTransform(srcPts,dstPts),out=new cv.Mat();cv.warpPerspective(mat,out,M,new cv.Size(width,height));let result=document.createElement('canvas');result.width=width;result.height=height;cv.imshow(result,out);setImage(which,result.toDataURL('image/jpeg',.95));srcPts.delete();dstPts.delete();M.delete();out.delete()}
-  else{setStatus('কার্ডের চারপাশ শনাক্ত হয়নি। Manual Crop ব্যবহার করুন।');}
-  mat.delete();gray.delete();blur.delete();edges.delete();contours.delete();hier.delete();
- }catch(err){console.error(err);setStatus('Auto Crop সম্পন্ন হয়নি। Manual Crop ব্যবহার করুন।')}
+  const im=await loadImage(src);
+  const maxSide=520,scale=Math.min(1,maxSide/Math.max(im.naturalWidth,im.naturalHeight));
+  const w=Math.max(1,Math.round(im.naturalWidth*scale)),h=Math.max(1,Math.round(im.naturalHeight*scale));
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0,w,h);
+  const data=ctx.getImageData(0,0,w,h).data;
+  // Estimate the surrounding background from samples along all four image edges.
+  const samples=[];
+  const step=Math.max(1,Math.floor(Math.min(w,h)/80));
+  const add=(x,y)=>{const i=(y*w+x)*4;samples.push([data[i],data[i+1],data[i+2]])};
+  for(let x=0;x<w;x+=step){add(x,0);add(x,h-1)}
+  for(let y=0;y<h;y+=step){add(0,y);add(w-1,y)}
+  const median=ch=>{const a=samples.map(v=>v[ch]).sort((a,b)=>a-b);return a[Math.floor(a.length/2)]||0};
+  const bg=[median(0),median(1),median(2)];
+  const threshold=38,visited=new Uint8Array(w*h),queue=new Int32Array(w*h);
+  let head=0,tail=0;
+  const isBg=i=>{const k=i*4,dr=data[k]-bg[0],dg=data[k+1]-bg[1],db=data[k+2]-bg[2];return Math.sqrt(dr*dr+dg*dg+db*db)<threshold};
+  const seed=i=>{if(!visited[i]&&isBg(i)){visited[i]=1;queue[tail++]=i}};
+  for(let x=0;x<w;x++){seed(x);seed((h-1)*w+x)}
+  for(let y=0;y<h;y++){seed(y*w);seed(y*w+w-1)}
+  while(head<tail){
+   const i=queue[head++],x=i%w,y=(i/w)|0;
+   if(x>0)seed(i-1);if(x<w-1)seed(i+1);if(y>0)seed(i-w);if(y<h-1)seed(i+w);
+  }
+  let minX=w,minY=h,maxX=-1,maxY=-1,count=0;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const i=y*w+x,k=i*4;
+   if(!visited[i]){
+    const brightness=(data[k]+data[k+1]+data[k+2])/3;
+    if(data[k+3]>10 && (Math.abs(brightness-(bg[0]+bg[1]+bg[2])/3)>12 || Math.max(data[k],data[k+1],data[k+2])-Math.min(data[k],data[k+1],data[k+2])>18)){
+     minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);count++;
+    }
+   }
+  }
+  // If the background is too busy or the card touches all edges, use a conservative centered crop.
+  if(maxX<0||maxY<0||count<w*h*.008||((maxX-minX)>(w*.97)&&(maxY-minY)>(h*.97))){
+   const target=1.586,iw=w,ih=h;let cw=iw,ch=ih;
+   if(iw/ih>target)cw=ih*target;else ch=iw/target;
+   minX=(iw-cw)/2;minY=(ih-ch)/2;maxX=minX+cw;maxY=minY+ch;
+  }else{
+   const pad=Math.max(4,Math.round(Math.max(maxX-minX,maxY-minY)*.025));
+   minX=Math.max(0,minX-pad);minY=Math.max(0,minY-pad);maxX=Math.min(w-1,maxX+pad);maxY=Math.min(h-1,maxY+pad);
+  }
+  // Expand the detected rectangle to the standard card ratio without cutting off its content.
+  let cw=maxX-minX+1,ch=maxY-minY+1;const ratio=1.586,cx=(minX+maxX)/2,cy=(minY+maxY)/2;
+  if(cw/ch>ratio)ch=cw/ratio;else cw=ch*ratio;
+  if(cw>w){cw=w;ch=cw/ratio}if(ch>h){ch=h;cw=ch*ratio}
+  const sx=Math.max(0,Math.min(w-cw,cx-cw/2)),sy=Math.max(0,Math.min(h-ch,cy-ch/2));
+  const out=document.createElement('canvas');out.width=1200;out.height=757;
+  out.getContext('2d').drawImage(c,sx,sy,cw,ch,0,0,out.width,out.height);
+  setImage(which,out.toDataURL('image/jpeg',.95));
+  setStatus('Auto Crop সম্পন্ন হয়েছে। ফলাফল দেখে প্রয়োজন হলে Manual Crop দিয়ে ঠিক করুন।',true);
+ }catch(err){console.error(err);setStatus('Auto Crop করা যায়নি। ছবিটি JPG/PNG কিনা পরীক্ষা করে Manual Crop ব্যবহার করুন।')}
 }
 function orderPoints(p){const sum=p.map(v=>v.x+v.y),diff=p.map(v=>v.y-v.x);return [p[sum.indexOf(Math.min(...sum))],p[diff.indexOf(Math.min(...diff))],p[sum.indexOf(Math.max(...sum))],p[diff.indexOf(Math.max(...diff))]]}
 function loadOpenCV(){return new Promise((resolve,reject)=>{if(window.cv&&window.cv.Mat){resolve();return}const s=document.createElement('script');s.src='https://docs.opencv.org/4.x/opencv.js';s.onload=()=>{let n=0;const t=setInterval(()=>{if(window.cv&&cv.Mat){clearInterval(t);resolve()}if(n++>100){clearInterval(t);reject(new Error('OpenCV timeout'))}},100)};s.onerror=reject;document.head.appendChild(s)})}
